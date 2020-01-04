@@ -1,0 +1,1 @@
+How to set up shop with custom your own settings, resources and frontend.

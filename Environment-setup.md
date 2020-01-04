@@ -1,5 +1,6 @@
 #1. Setup your .env file
 
+```
 NODE_ENV=development
 PORT=3000
 NAMESPACE=stretchshop
@@ -38,3 +39,4 @@ PAYPAL_SECRET=YOURpaypalSECRET
 
 RECAPTCHA_URL=https://www.google.com/recaptcha/api/siteverify
 RECAPTCHA_SECRET=YOURrecaptchaSECRET
+```

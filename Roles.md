@@ -1,12 +1,12 @@
 StretchShop has 4 basic roles - user, customer, admin, developer. They differ in what access and privileges they have:
 
-1. **User** - is a visitor of webpage and potential customer. He can:
+1. **Visitor** - is an unregistered visitor of webpage and potential customer. He can:
     * View Pages.
     * View & Filter Lists of Products.
     * View Product Detail.
     * Add Product into Cart. 
     * View Cart Detail.
-2. **Customer** - is visitor that made order. It's same as visitor, plus:
+2. **User** - is a user that registered or customer that made order. It's same as Visitor, plus:
     * Update Profile with Addresses.
     * Finish Order.
     * View List of Orders.

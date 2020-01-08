@@ -1,3 +1,6 @@
 If you would like to help us somehow with StretchShop and you don't know how, here are few tips:
 
-- ask for test account and help us to test StretchShop features according to this [Test scenarios](https://github.com/Wradgio/StretchShop/wiki/Test-scenarios)
+- **Find bugs in StretchShop.** You can just try it on https://stretchshop.app (ask for an account if you want to test user features. If you don't know, what to test, try these [Test scenarios](https://github.com/Wradgio/StretchShop/wiki/Test-scenarios). After you found bugs, add them to [issues](https://github.com/Wradgio/StretchShop/issues). Or send them any other way, we can sort them out.
+- **Write great documentation.** StretchShop should be easy to use and it can't be done without good documentation. You are already reading part of the documentation that you can improve - just clone it and improve.
+- **Write tests.** There's always hunger for unit tests. Just clone project, check existing and help us to catch errors automatically.
+- **Share us.** Share link to project, build your own e-shop, find businesses that need better e-commerce solution and help them to love it.

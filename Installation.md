@@ -2,13 +2,13 @@
 
 Before trying to run app, make sure you have:
 - Docker and docker-compose installed
-- webserver installed (eg. nginx or appache) and running
+- webserver installed (eg. nginx or apache) and running
 - firewall with port 80 allowed.
 
 ## With Docker Compose
 
-1. download "docker-compose.yml"
-2. download "docker-compose.env"
+1. download [docker-compose.yml](https://github.com/Wradgio/StretchShop/blob/master/docker/mono/docker-compose.yml)
+2. download [docker-compose.env](https://github.com/Wradgio/StretchShop/blob/master/docker/mono/docker-compose.env)
 3. and run `docker-compose up` 
 
 ## With containers
@@ -21,7 +21,6 @@ Before trying to run app, make sure you have:
 
 # Quick guide to develop
 
-1. Install Node.js
-2. In terminal run `npm install stretchshop`
-3. make sure you are running Mongo DB (if not, you can use steps 2. and 3. from "Quick guide to run with Docker - With containers") or install it on your system or use some Mongo DB hosting service.
-5. `npm run dev`
+1. Create directory for your project and clone there GitHub code `$ git clone https://github.com/Wradgio/StretchShop.git .` (notice dot ) in your project directory.
+2. run `$ npm install` to install required libraries.
+3. `npm run dev`

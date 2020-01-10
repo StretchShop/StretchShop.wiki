@@ -1,6 +1,7 @@
 How to set up shop with custom your own settings, resources, and frontend.
 
-```NODE_ENV=development
+```
+NODE_ENV=development
 PORT=3000
 NAMESPACE=stretchshop
 LOGLEVEL=info
@@ -41,4 +42,5 @@ RECAPTCHA_SECRET=YOURrecaptchaSECRET
 
 PATH_RESOURCES=../resources
 PATH_PUBLIC=./public
-PATH_DICTIONARY=./public/project_dictionary.json```
+PATH_DICTIONARY=./public/project_dictionary.json
+```

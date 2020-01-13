@@ -10,4 +10,6 @@ List of contents:
 **Learn about**
 1. [Roles](https://github.com/Wradgio/StretchShop/wiki/Roles)
 
-If you want to help us making StretchShop better, visit [How to train our StretchShop](https://github.com/Wradgio/StretchShop/wiki/How-to-train-our-StretchShop).
+**Contribute**
+1. You may want to read out [ToDo lists](https://github.com/Wradgio/StretchShop/wiki/ToDo-lists) before contributing with
+1. If you want to help us making StretchShop better, visit [How to train our StretchShop](https://github.com/Wradgio/StretchShop/wiki/How-to-train-our-StretchShop).

@@ -1,8 +1,8 @@
 # Installation options
 
-  1. **npm** - quick and easy.
-  2. **Docker** - for bigger load and more serious usage.
-  3. **Git** - for contributors and developers.
+  1. [npm](#quick-guide-to-run-with-npm) - quick and easy.
+  2. [Docker](#quick-guide-to-run-with-docker) - for bigger load and more serious usage.
+  3. [Git](#quick-guide-for-developers) - for contributors and developers.
 
 ## Quick guide to run with **npm**
 
@@ -14,7 +14,7 @@ Before trying to run app from docker image, make sure you have:
 - in terminal run `npm i stretchshop`
 
 
-## Quick guide to run from **Docker**
+## Quick guide to run with **Docker**
 
 Before trying to run app from docker image, make sure you have:
 - **Docker** and **docker-compose** installed
@@ -37,7 +37,7 @@ Note: You can run it even without webserver and firewall just with docker, but i
 4. `docker pull wradgio/stretchshop:latest`
 5. `docker container run -p 3000:80 -d --name stretchshop stretchshop`
 
-## Quick guide to **develop**
+## Quick guide for **developers**
 
 1. Create directory for your project and clone there GitHub code `$ git clone https://github.com/Wradgio/StretchShop.git .` (notice dot ) in your project directory.
 2. run `$ npm install` to install required libraries.

@@ -19,6 +19,11 @@ SITE_SUPPORT_EMAIL=support@example.tld
 SITE_IMG_LOGO=logo.svg
 SITE_IMG_EMAIL_HEADER=stretchshop_email_header.jpg
 
+COOKIES_SECURE=false
+COOKIES_SAME_SITE=lax
+HTTPS_KEY=/etc/letsencrypt/live/yoursite.tld/privkey.pem
+HTTPS_CERT=/etc/letsencrypt/live/yoursite.tld/cert.pem
+
 EMAIL_DEFAULTS_FROM="Your support" <support@example.tld>
 EMAIL_DEFAULTS_SUBJECT='StretchShop - '
 EMAIL_SMTP_HOST=smtp.example.tld

@@ -1,17 +1,35 @@
-# Quick guide to run with Docker
+# Installation options
 
-Before trying to run app, make sure you have:
-- Docker and docker-compose installed
-- webserver installed (eg. nginx or apache) and running
+  1. **npm** - quick and easy.
+  2. **Docker** - for bigger load and more serious usage.
+  3. **Git** - for contributors and developers.
+
+## Quick guide to run with **npm**
+
+Before trying to run app from docker image, make sure you have:
+1. **npm** installed
+2. **MongoDB** running - if you have docker, you can get it running using this `docker container run -d --name mongo mongo`
+
+### Once you have all that's required
+- in terminal run `npm i stretchshop`
+
+
+## Quick guide to run from **Docker**
+
+Before trying to run app from docker image, make sure you have:
+- **Docker** and **docker-compose** installed
+- for production, you need - webserver installed (eg. nginx or apache) and running
 - firewall with port 80 allowed.
 
-## With Docker Compose
+Note: You can run it even without webserver and firewall just with docker, but it will run on port 3000. That's fine to try it on localhost (https://localhost:3000).
+
+### With Docker Compose
 
 1. download [docker-compose.yml](https://github.com/Wradgio/StretchShop/blob/master/docker/mono/docker-compose.yml)
 2. download [docker-compose.env](https://github.com/Wradgio/StretchShop/blob/master/docker/mono/docker-compose.env)
 3. and run `docker-compose up` 
 
-## With containers
+### With containers
 
 1. Install Docker if not installed.
 2. In terminal run `docker pull mongo:latest`
@@ -19,7 +37,7 @@ Before trying to run app, make sure you have:
 4. `docker pull wradgio/stretchshop:latest`
 5. `docker container run -p 3000:80 -d --name stretchshop stretchshop`
 
-# Quick guide to develop
+## Quick guide to **develop**
 
 1. Create directory for your project and clone there GitHub code `$ git clone https://github.com/Wradgio/StretchShop.git .` (notice dot ) in your project directory.
 2. run `$ npm install` to install required libraries.

@@ -7,7 +7,7 @@
 ## Quick guide to run with **npm**
 
 Before trying to run app from docker image, make sure you have:
-1. **npm** installed
+1. **Node.js** with **npm** installed
 2. **MongoDB** running - if you have docker, you can get it running using this `docker container run -d --name mongo mongo`
 
 ### Once you have all that's required
@@ -18,10 +18,10 @@ Before trying to run app from docker image, make sure you have:
 
 Before trying to run app from docker image, make sure you have:
 - **Docker** and **docker-compose** installed
-- for production, you need - webserver installed (eg. nginx or apache) and running
+- for production, you need - web-server installed (eg. nginx or apache) and running
 - firewall with port 80 allowed.
 
-Note: You can run it even without webserver and firewall just with docker, but it will run on port 3000. That's fine to try it on localhost (https://localhost:3000).
+Note: You can run it even without web-server and firewall just with docker, but it will run on port 3000. That's fine to try it on localhost (https://localhost:3000).
 
 ### With Docker Compose
 

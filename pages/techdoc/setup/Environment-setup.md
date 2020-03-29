@@ -1,5 +1,8 @@
-#1. Setup your .env file
+# .env file
 
+Here is the list of items that can be setup in the .env file in the root of the project:
+
+`./.env`
 ```
 NODE_ENV=development
 PORT=3000
@@ -44,4 +47,31 @@ PAYPAL_SECRET=YOURpaypalSECRET
 
 RECAPTCHA_URL=https://www.google.com/recaptcha/api/siteverify
 RECAPTCHA_SECRET=YOURrecaptchaSECRET
+```
+
+# locals
+
+Locals like languages, currencies and countries are set in locals-default.js file
+
+`./resources/settings/locals-default.js`
+```
+"use strict";
+
+module.exports = {
+	lang: "en",
+	langs: [
+		{ code: "sk", longCode: "sk-SK", name: "Slovenčina" },
+		{ code: "en", longCode: "en-US", name: "English" }
+	],
+	country: "sk",
+	countries: [
+		{ code: "sk", name: "Slovakia" },
+		{ code: "us", name: "USA" }
+	],
+	currency: "EUR", // currency codes only in internationaly accepted format, that is accepted by PayPal
+	currencies: [
+		{ code: "EUR", symbol: "€", ratio: 1 },
+		{ code: "USD", symbol: "$", ratio: 1.1 }
+	]
+};
 ```

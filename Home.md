@@ -2,16 +2,21 @@
 
 ![](images/Home/StretchShop-1800-whitebg.png)
 
-List of contents:
+## Quick Start *(check it out)*
+1. [Installation](https://github.com/Wradgio/StretchShop/wiki/Installation) - we have 3 different ways of installation, depending on how you want to try it, starting with "one line command" installation.
 
-## Quick Start:
-1. [Installation](https://github.com/Wradgio/StretchShop/wiki/Installation)
-2. [Environment Setup](https://github.com/Wradgio/StretchShop/wiki/Environment-setup)
-3. [Assets](https://github.com/Wradgio/StretchShop/wiki/Assets)
+## StretchShop in detail *(dive into it)*
 
-## Learn about
-1. [Roles](https://github.com/Wradgio/StretchShop/wiki/Roles)
+### Technical documentation *(what, where, how)*
+1. [Setup](https://github.com/Wradgio/StretchShop/wiki/Setup) - setup environment, business information, navigation and other resources.
+2. [Structure](https://github.com/Wradgio/StretchShop/wiki/Structure) - first place when you want to learn more about what are all those files inside. What is the structure of application and how is it working.
+2. [Scalability](https://github.com/Wradgio/StretchShop/wiki/Scalability) - run your shop as micro-services or monolith, whether you are large or small.
+3. [Assets](https://github.com/Wradgio/StretchShop/wiki/Assets) - recomended way of setting up the assets (images, files, ...).
 
-## Contribute
+### Philosophy behind code *(passion for asking "why?")*
+1. [Cart & Order](https://github.com/Wradgio/StretchShop/wiki/Cart-order) - how order is made, what are the options and flow of order.
+2. [4 Roles](https://github.com/Wradgio/StretchShop/wiki/Roles) - better experience for visitor, user, admin and developer. Aim is to make things more simple to understand and manage.
+
+## Contribute *(come with us)*
 1. You may want to read out [ToDo lists](https://github.com/Wradgio/StretchShop/wiki/ToDo-lists) before contributing with
-1. If you want to help us making StretchShop better, visit [How to train our StretchShop](https://github.com/Wradgio/StretchShop/wiki/How-to-train-our-StretchShop).
+2. If you want to help us making StretchShop better, visit [How to train our StretchShop](https://github.com/Wradgio/StretchShop/wiki/How-to-train-our-StretchShop).

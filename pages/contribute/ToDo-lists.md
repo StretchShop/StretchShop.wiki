@@ -1,7 +1,6 @@
 # Backend
 
-## Pages
-1. calling functions from pages - https://github.com/Wradgio/StretchShop/issues/7
+1. require email confirmation before accepting order with COD payment type. - see https://github.com/Wradgio/StretchShop/issues/8
 
 # Frontend
 

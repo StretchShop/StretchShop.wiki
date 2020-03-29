@@ -1,3 +1,5 @@
+# 4 Roles
+
 StretchShop has 4 basic roles - user, customer, admin, developer. They differ in what access and privileges they have:
 
 1. **Visitor** - is an unregistered visitor of webpage and potential customer. He can:
@@ -22,3 +24,20 @@ StretchShop has 4 basic roles - user, customer, admin, developer. They differ in
     * Use API for Products (Insert, Update or Delete).
     * Do other changes to data according to access to files and database.
 
+# KISS *(Keep It Stupid Simple)*
+
+Now how Stretchshop tries to make life more easy for all these roles:
+
+1. **Visitor**
+    * no need to register until starting an order.
+    * easy way to register.
+    * simple UI.
+2. **User**
+    * easy way to change Profile and Addresses.
+    * option to pay order that was not paid on the end of order process.
+3. **Admin**
+    * easy way to edit content.
+    * easy way to add products to content.
+4. **Developer**
+    * Javascript for backend and frontend.
+    * easy way to reach required actions and data after developer authorization.

@@ -1,0 +1,1 @@
+https://app.swaggerhub.com/apis/marcelzubrik/StretchShop_Front/1.0.0-oas3

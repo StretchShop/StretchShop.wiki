@@ -10,10 +10,12 @@
 ### Technical documentation *(what, where, how)*
 1. [Setup](https://github.com/Wradgio/StretchShop/wiki/Setup) - setup environment, business information, navigation and other resources.
 2. [Structure](https://github.com/Wradgio/StretchShop/wiki/Structure) - first place when you want to learn more about what are all those files inside. What is the structure of application and how is it working.
-2. [Scalability](https://github.com/Wradgio/StretchShop/wiki/Scalability) - run your shop as micro-services or monolith, whether you are large or small.
-3. [Assets](https://github.com/Wradgio/StretchShop/wiki/Assets) - recomended way of setting up the assets (images, files, ...).
+3. [API](https://github.com/Wradgio/StretchShop/wiki/API) 
+4. [Scalability](https://github.com/Wradgio/StretchShop/wiki/Scalability) - run your shop as micro-services or monolith, whether you are large or small.
+5. [Assets](https://github.com/Wradgio/StretchShop/wiki/Assets) - recomended way of setting up the assets (images, files, ...).
 
 ### Philosophy behind code *(passion for asking "why?")*
+1. [Why Stretchshop?](https://github.com/Wradgio/StretchShop/wiki/Why-Stretchshop) - why should you choose Stretchshop?
 1. [Cart & Order](https://github.com/Wradgio/StretchShop/wiki/Cart-order) - how order is made, what are the options and flow of order.
 2. [4 Roles](https://github.com/Wradgio/StretchShop/wiki/Roles) - better experience for visitor, user, admin and developer. Aim is to make things more simple to understand and manage.
 

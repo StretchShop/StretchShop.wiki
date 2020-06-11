@@ -7,36 +7,38 @@ Optimized to run fast.
 Balancing the load between server (backend) and visitor (frontend) gives more power to application.
 
 ## Code
-Enabling speed and unique scalability with the great help of [Moleculer framework](https://moleculer.services/). Using modern asynchronous functions that don't make your app wait.
-Using Javascript (JS) also brings many advantages:
- - one language for backend and frontend.
- - Node.js for backend and Vue.js for frontend are options accessible even for Javascript juniors.
- - lower costs when starting up.
- - specialization of developers and the use of their experience when you grow up.
+Enabling speed and unique scalability with the great help of fastest Node.js micro-services framework [Moleculer](https://moleculer.services/).
+
+Using modern asynchronous functions that don't make your app wait. Bringing great features and trying to keep it all as simple as possible.
 
 ## Datasource
 Saving objects into fast and scalable NoSQL database without need for transformations. Forget the searching for information about one item in many tables.
 
-# Scalable
+## Scalable
 The business of the future will have to be more dynamic than ever.
 
 ## Stretching up
-When your business grows and you get more traffic, you can scale up Stretchshop into micro-services and run on multiple instances across the cluster.
+When your business grows and you get more traffic, you can scale up Stretchshop into micro-services and run services on multiple instances across the cluster depending your needs.
 
 ## Save resources
 If you're start-up or you need to minimize your hosting expenses, scale down your Stretchshop to run as simple monolith.
 
 # Easy to use
 
-# Visitor
+## Visitor
 3 steps to order (user, delivery & payment, summary), register only when ordering, easy filter, responsive design.
 
-# User
+## User
 All information and settings in one easy to navigate menu.
 
-# Admin
-Simple WYSIWYG editor for pages, products and categories.
+## Admin
+Simple WYSIWYG editor for pages, products and categories. Just click edit button.
 
-# Developer
-Javascript - having one language for frontend and backend.
-Standardized REST API.
+## Developer
+Advantages of this setup for developers:
+ - Node.js (backend) & Vue.js (frontend) have both great learning curve accessible even for Javascript juniors.
+ - specialization of developers and the use of their experience when you grow up.
+ - having one language for frontend and backend.
+ - lower costs when starting up, power and scalability when growing.
+ - prepared standardized REST API for all features of application.
+ - development environment available for localhost development with "service hot replace" on change.

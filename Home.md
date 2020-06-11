@@ -4,6 +4,7 @@
 
 ## Quick Start *(check it out)*
 1. [Installation](https://github.com/Wradgio/StretchShop/wiki/Installation) - we have 3 different ways of installation, depending on how you want to try it, starting with "one line command" installation.
+2. [How to start your e-shop](https://github.com/Wradgio/StretchShop/wiki/How-to-start-your-e-shop) - step-by-step description of how to run your own eshop (from running database, configuring, adding your products, translating, ...).
 
 ## StretchShop in detail *(dive into it)*
 

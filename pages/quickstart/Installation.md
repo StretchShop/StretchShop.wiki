@@ -6,7 +6,7 @@
 
 ## Quick guide to run with **npm**
 
-Before trying to run app from docker image, make sure you have:
+Before trying to run app using npm, make sure you have:
 1. **Node.js** with **npm** installed
 2. **MongoDB** running - if you have docker, you can get it running using this `docker container run -d --name mongo mongo`
 

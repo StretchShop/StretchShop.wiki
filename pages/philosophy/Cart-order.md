@@ -12,7 +12,7 @@ Cart is independent. When visitor logs out, or leaves site and returns, cart wai
 
 # Order
 
-Order is process of buying items in cart.
+Order is process of buying items in cart. StretchShop order receives your order data and returns you your progress - what steps you passed, what data were not valid.
 
 ## Steps and options
 
@@ -24,6 +24,6 @@ More steps of the order the higher is chance the order will not be finished. The
 2. readability and clarity of informations being displayed.
 
 Right now Stretchshop is able to reduce order process to 3 steps:
-1. User - data about user. Those are the most important data to any order - name and address that are needed for invoice and taxes.
-2. Delivery & Payment - data about how are good to be delivered and payed. Payment type, payment address and  Second most important data for order, most important for payment and expedition.
-3. Summary - display order with all selected options in one screen in the most readable way possible. The most important data from this step is the act of confirmation - user agrees with order as displayed and related terms and conditions.
+1. **User** - data about user. Those are the most important data to any order - name and address that are needed for invoice and taxes.
+2. **Delivery & Payment** - data about how are good to be delivered and payed. Payment type, payment address and  Second most important data for order, most important for payment and expedition.
+3. **Summary** - display order with all selected options in one screen in the most readable way possible. The most important data from this step is the act of confirmation - user agrees with order as displayed and related terms and conditions.

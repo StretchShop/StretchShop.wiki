@@ -1,8 +1,8 @@
 # Installation options
 
-  1. [npm](#quick-guide-to-run-with-npm) - **your own project**. This is quick and easy way to create development environment for your own e-shop project, with demo data - so you can just try it in minutes.
-  2. [Docker](#quick-guide-to-run-with-docker) - **latest StretchShop container**. Use this for quick demo of latest container - you may need data first.
-  3. [Git](#quick-guide-for-developers) - **for contributors**. And everyone who like to see the code.
+  1. [npm](#npm) - **your own project**. This is quick and easy way to create development environment for your own e-shop project, with demo data - so you can just try it in minutes.
+  2. [Docker](#docker) - **latest StretchShop container**. Use this for quick demo of latest container - you may need data first.
+  3. [Git](#git) - **for contributors**. And everyone who like to see the code.
 
 ## **NPM**
 

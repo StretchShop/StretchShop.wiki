@@ -1,7 +1,5 @@
 # Backend
 
-1. require email confirmation before accepting order with COD payment type. - see https://github.com/Wradgio/StretchShop/issues/8
-
 # Frontend
 
 ## Design

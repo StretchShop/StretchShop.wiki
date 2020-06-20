@@ -1,0 +1,1 @@
+This guide has ambition to show how to run your e-shop for free. It will just run in basic mode, on the development environment, with demo data.

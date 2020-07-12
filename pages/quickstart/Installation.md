@@ -58,8 +58,8 @@ Before trying to run app from docker image, make sure you have:
 
 ### With Docker Compose
 
-1. download YAML [docker-compose.yml](https://github.com/Wradgio/StretchShop/blob/master/docker/mono/docker-compose.yml)
-2. download ENV [docker-compose.env](https://github.com/Wradgio/StretchShop/blob/master/docker/mono/docker-compose.env)
+1. download YAML [docker-compose.yml](https://raw.githubusercontent.com/StretchShop/StretchShop/master/docker/mono/docker-compose.yml)
+2. download ENV [docker-compose.env](https://raw.githubusercontent.com/StretchShop/StretchShop/master/docker/mono/docker-compose.env)
 3. and run `docker-compose up` to get StretchShop in very basic form without data and custom resources.
 4. see it on http://localhost:3000 .
 
@@ -80,6 +80,6 @@ Before trying to run app from docker image, make sure you have:
 
 ## Git
 
-1. Create directory and clone GitHub repository there `$ git clone https://github.com/Wradgio/StretchShop.git .` (notice dot).
+1. Create directory and clone GitHub repository there `$ git clone https://github.com/StretchShop/StretchShop.git .` (notice dot).
 2. run `$ npm install` to install required libraries.
 3. `npm run dev`

@@ -17,7 +17,7 @@ StretchShop has 4 basic roles - user, customer, admin, developer. They differ in
     * Pages - Create and Delete page and Edit WYSIWYG part of Page.
     * Categories - Create, Update and Delete.
     * Product - Create, Update and Delete.
-    * Orders - Cancel, Change or Assign Unpaid Order to Customer (https://github.com/Wradgio/StretchShop/issues/9).
+    * Orders - Cancel, Change or Assign Unpaid Order to Customer (https://github.com/StretchShop/StretchShop/issues/9).
 4. **Developer** - do more technical actions, not suitable for admin:
     * Use API for Pages (Insert, Update or Delete).
     * Use API for Categories (Insert, Update or Delete).

@@ -32,11 +32,11 @@ To customize your shop, you need to change:
 - business settings:
     - open `./resources/settings/business.js` file.
     - change `company` and `taxData` according to your company's.
-    - for more details visit [Business settings](https://github.com/StretchShop/StretchShop/wiki/Business-settings)
+    - for more details visit [Business settings](https://github.com/StretchShop/StretchShop/wiki/Business-settings).
 - order settings:
     - open `./resources/settings/order.js` file.
     - change `deliveryMethods` - array of delivery methods, their prices and to what type of products they are related.
     - change `paymentMethods` - array of delivery methods, their prices and to what type of products they are related.
     - for more details visit [Order settings](https://github.com/StretchShop/StretchShop/wiki/Order-settings).
-- languages, countries and currencies in `./resources/settings/locals-default.js`. For more details visit [Locals](https://github.com/StretchShop/StretchShop/wiki/Navigation) 
-- you may want to change navigation in `./resources/navigation/navigation-main.js` and `resources/navigation/navigation-footer.js`. For more details visit [Navigation](https://github.com/StretchShop/StretchShop/wiki/Navigation)
+- languages, countries and currencies in `./resources/settings/locals-default.js`. For more details visit [Locals](https://github.com/StretchShop/StretchShop/wiki/Locals-settings).
+- you may want to change navigation in `./resources/navigation/navigation-main.js` and `resources/navigation/navigation-footer.js`. For more details visit [Navigation](https://github.com/StretchShop/StretchShop/wiki/Navigation).

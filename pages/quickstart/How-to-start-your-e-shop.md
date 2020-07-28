@@ -38,4 +38,4 @@ To customize your shop, you need to change:
     - change `deliveryMethods` - array of delivery methods, their prices and to what type of products they are related.
     - change `paymentMethods` - array of delivery methods, their prices and to what type of products they are related.
     - for more details visit [Order settings](https://github.com/StretchShop/StretchShop/wiki/Order-settings)
-- setup your navigation in `resources/navigation/navigation-main.js` and `resources/navigation/navigation-footer.js`. For more details visit [Order settings](https://github.com/StretchShop/StretchShop/wiki/Navigation)
+- setup your navigation in `resources/navigation/navigation-main.js` and `resources/navigation/navigation-footer.js`. For more details visit [Navigation](https://github.com/StretchShop/StretchShop/wiki/Navigation)

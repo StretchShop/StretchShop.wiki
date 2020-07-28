@@ -1,6 +1,6 @@
 # Welcome to the StretchShop wiki!
 
-![](images/Home/StretchShop-1800-whitebg.png)
+![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/Home/StretchShop-1800-whitebg.png)
 
 ## Quick Start *(check it out)*
 1. [Installation](https://github.com/StretchShop/StretchShop/wiki/Installation) - we have 3 different ways of installation, depending on how you want to try it, starting with "one line command" installation.

@@ -11,7 +11,7 @@ module.exports = {
 		items: [
 			{
 				codename: "home",
-				typeName: "--link",
+				typeName: "--link", // uses value in slugParams
 				slugParams: "/",
 				langs: {
 					sk: {
@@ -24,7 +24,7 @@ module.exports = {
 			}, 
 			{
 				codename: "info",
-				typeName: "pageDetailShort",
+				typeName: "pageDetailShort", // uses page with URL slug "info" - "pageDetailShort" is name of the component used on frontend
 				slugParams: {
 					slug: "info"
 				},
@@ -39,7 +39,7 @@ module.exports = {
 			}, 
 			{
 				codename: "products",
-				typeName: "productsHome",
+				typeName: "productsHome", // uses special root category - "productsHome" is name of the component used on frontend
 				slugParams: null,
 				langs: {
 					sk: {
@@ -52,7 +52,7 @@ module.exports = {
 			}, 
 			{
 				codename: "services",
-				typeName: "servicesHome",
+				typeName: "servicesHome", // uses special root category - "servicesHome" is name of the component used on frontend
 				slugParams: "services",
 				langs: {
 					sk: {

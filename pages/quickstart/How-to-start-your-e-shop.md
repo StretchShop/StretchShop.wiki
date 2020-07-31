@@ -81,6 +81,11 @@ Using symlink and Nginx, we have system for serving static files, that is separa
 
 # Summary
 
-Those 3 actions represent also some evolution of how much close to production you get:
-1. Installation is used to just check the project and see how it works.
-2. 
+That's in short how you can start your e-shop using StretchShop.
+
+Those 3 actions also represent some evolution of how much close to production you want to get it:
+1. Installation is used to just check the StretchShop project and see how it works.
+2. Customization means you feel like StretchShop can represent your business.
+3. Static files setup is being solved when decided to use StretchShop you solve details about storing it files on production.
+
+If you find issues in any of these actions and their steps, let us know in https://github.com/StretchShop/StretchShop/issues

@@ -1,4 +1,4 @@
-# Business information
+# Locals settings
 
 Setup shop languages, countries and currencies.
 

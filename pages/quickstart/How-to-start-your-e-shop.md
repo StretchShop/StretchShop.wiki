@@ -12,7 +12,7 @@ If you want more control and you understand what it takes, make sure to try Stre
 
 ## Index
 
-To start your e-shop using StretchShop, it takes 3 actions:
+To start your e-shop using StretchShop, it takes 3 steps:
 1. Installation
 2. Customization
 3. Static files setup
@@ -83,9 +83,9 @@ Using symlink and Nginx, we have system for serving static files, that is separa
 
 That's in short how you can start your e-shop using StretchShop.
 
-Those 3 actions also represent some evolution of how much close to production you want to get it:
+Those 3 steps also represent some evolution of how much close to production you want to get it:
 1. Installation is used to just check the StretchShop project and see how it works.
 2. Customization means you feel like StretchShop can represent your business.
 3. Static files setup is being solved when decided to use StretchShop you solve details about storing it files on production.
 
-If you find issues in any of these actions and their steps, let us know in https://github.com/StretchShop/StretchShop/issues
+If you find issues in any of these steps, let us know in https://github.com/StretchShop/StretchShop/issues

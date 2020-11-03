@@ -1,3 +1,5 @@
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home)
+
 # 4 Roles
 
 StretchShop has 4 basic roles - user, customer, admin, developer. They differ in what access and privileges they have:

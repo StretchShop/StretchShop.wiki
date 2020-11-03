@@ -1,3 +1,5 @@
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home)
+
 This guide has ambition to show how to run your e-shop for free. It will just run in basic mode, on the development environment, with demo data.
 
 You are probably here, because you want to have an e-shop and hope for simple way to run it. But before we get into technical details, try to think about what you need StretchShop for.

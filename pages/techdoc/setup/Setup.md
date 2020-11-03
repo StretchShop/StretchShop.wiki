@@ -1,3 +1,5 @@
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home)
+
 # Setup
 
 How to set up your Stretchshop with your own environment settings, business information, navigation and other resources.

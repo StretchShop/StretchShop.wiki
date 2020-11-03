@@ -1,3 +1,5 @@
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home)
+
 # Test scenarios
 
 These are scenarios, that should be tested for StretchShop. Every test can be refered by number, eg. 7.1 refers to "_Add product to cart from list of products_".

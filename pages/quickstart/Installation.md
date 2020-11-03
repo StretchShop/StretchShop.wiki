@@ -1,3 +1,5 @@
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home)
+
 # Installation options
 
 1. [npm](#npm) - **your own project**. This is quick and easy way to create development environment for your own e-shop project, with demo data - so you can just try it in minutes.

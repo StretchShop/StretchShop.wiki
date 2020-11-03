@@ -1,16 +1,27 @@
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home) - 
+[Setup](https://github.com/StretchShop/StretchShop/wiki/Setup)
+
 # .env file
+
+Environment files define how your application would work. You want it to work in different way for development, than for production.
 
 Here is the list of items that can be setup in the .env file in the root of the project:
 
 `./.env`
+
+## Basic settings
+
+Without them application would not start even without 
 ```
-NODE_ENV=development
-PORT=3000
-NAMESPACE=stretchshop
+NODE_ENV=development # environment that application is running 
+PORT=3000 # port on which application is running
+NAMESPACE=stretchshop # namespace used for creating services
 LOGLEVEL=info
 JWT_SECRET=jwt-secret-SOMETHING
 SERVICEDIR=services
+```
 
+```
 TRANSPORTER=nats://yourNATSname:yourNATSpassword@nats-server:4222
 MONGO_URI=mongodb://yourMONGOlogin:yourMONGOpassword@mongo:27017/stretchshop?authMechanism=DEFAULT&authSource=admin
 ASSETS_PATH=assets/_data/
@@ -47,31 +58,4 @@ PAYPAL_SECRET=YOURpaypalSECRET
 
 RECAPTCHA_URL=https://www.google.com/recaptcha/api/siteverify
 RECAPTCHA_SECRET=YOURrecaptchaSECRET
-```
-
-# locals
-
-Locals like languages, currencies and countries are set in locals-default.js file
-
-`./resources/settings/locals-default.js`
-```
-"use strict";
-
-module.exports = {
-	lang: "en",
-	langs: [
-		{ code: "sk", longCode: "sk-SK", name: "Slovenčina" },
-		{ code: "en", longCode: "en-US", name: "English" }
-	],
-	country: "sk",
-	countries: [
-		{ code: "sk", name: "Slovakia" },
-		{ code: "us", name: "USA" }
-	],
-	currency: "EUR", // currency codes only in internationaly accepted format, that is accepted by PayPal
-	currencies: [
-		{ code: "EUR", symbol: "€", ratio: 1 },
-		{ code: "USD", symbol: "$", ratio: 1.1 }
-	]
-};
 ```

@@ -1,4 +1,7 @@
-# Business information
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home) - 
+[Setup](https://github.com/StretchShop/StretchShop/wiki/Setup)
+
+# Business settings
 
 Setup information about your business - invoice information and contacts.
 

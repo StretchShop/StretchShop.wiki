@@ -1,3 +1,6 @@
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home) - 
+[Setup](https://github.com/StretchShop/StretchShop/wiki/Setup)
+
 # Main navigation
 
 Navigation for top menu of site.

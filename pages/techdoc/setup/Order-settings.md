@@ -1,4 +1,7 @@
-# Orders setup
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home) - 
+[Setup](https://github.com/StretchShop/StretchShop/wiki/Setup)
+
+# Orders settings
 
 Setup data for delivery and payment and destination where order data are being sent (eg. to get them into expedition center).
 

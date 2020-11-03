@@ -1,3 +1,6 @@
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home) - 
+[Setup](https://github.com/StretchShop/StretchShop/wiki/Setup)
+
 # Locals settings
 
 Setup shop languages, countries and currencies.

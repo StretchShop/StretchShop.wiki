@@ -11,7 +11,7 @@
 ### Technical documentation *(what, where, how)*
 1. [Setup](https://github.com/StretchShop/StretchShop/wiki/Setup) - setup environment, business information, navigation and other resources.
 2. [Structure](https://github.com/StretchShop/StretchShop/wiki/Structure) - first place when you want to learn more about what are all those files inside. What is the structure of application and how is it working.
-3. [API](https://github.com/StretchShop/StretchShop/wiki/API) 
+3. [API](https://github.com/StretchShop/StretchShop/wiki/API) - what is StretchShop API and link to its swagger documentation.
 4. [Scalability](https://github.com/StretchShop/StretchShop/wiki/Scalability) - run your shop as micro-services or monolith, whether you are large or small.
 5. [Assets](https://github.com/StretchShop/StretchShop/wiki/Assets) - recomended way of setting up the assets (images, files, ...).
 

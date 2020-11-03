@@ -1,3 +1,5 @@
+[Home](https://github.com/StretchShop/StretchShop/wiki/Home)
+
 Whether you are starting up your online business or you are thinking about changing your existing solution, you should give Stretchshop a try because it is:
 
 # Fast

@@ -2,14 +2,14 @@
 
 # Installation options
 
-1. [npm](#npm) - **your own project**. This is quick and easy way to create development environment for your own e-shop project, with demo data - so you can just try it in minutes.
-2. [Docker](#docker) - **latest StretchShop container**. Use this for quick demo of latest container - you may need data first.
-3. [Git](#git) - **for contributors**. And everyone who like to see the code.
+1. [npm](#npm) - **your own project**. This is quick and easy way to create development environment for your own e-shop project, with demo data - so you can try it in minutes.
+2. [Docker](#docker) - **latest StretchShop container** for quick demo or if you don't need customization.
+3. [Git](#git) - **for contributors** and everyone who like to see the code.
 
 ## **NPM**
 
 Before trying to run app using npm, make sure you have:
-1. **Node.js** with **npm** installed
+1. **Node.js** with **npm** installed (https://nodejs.org/en/download/)
 2. **MongoDB** running - if you have docker, you can get it running using this `docker container run -d -p 27017:27017 --name mongo mongo`.
 
 > Note: This NPM setup is for development and demo purposes.
@@ -40,8 +40,7 @@ After you have Demo data successfully installed, run it with:
 
 Now you should be able to view Demo version of StretchShop on http://localhost:3000 .
 
-![](images/quickstart/Installation/npm-demo-products.png)
-
+![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/quickstart/Installation/npm-demo-products.png)
 
 
 ### Possible issues
@@ -66,7 +65,7 @@ Before trying to run app from docker image, make sure you have:
 4. see it on http://localhost:3000 .
 
 
-![](images/quickstart/Installation/docker-homepage.png)
+![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/quickstart/Installation/docker-homepage.png)
 
 ### With containers
 

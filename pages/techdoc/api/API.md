@@ -6,6 +6,6 @@ StretchShop uses REST API for communication between backend and other applicatio
 
 ## Swagger documentation
 
-Backend API is being continuously documented.
+Backend API is being continuously documented using OpenAPI:
 
-https://app.swaggerhub.com/apis/marcelzubrik/StretchShop_Front/1.0.0-oas3
+https://app.swaggerhub.com/apis/marcelzubrik/StretchShop_API/1.0.0-oas3

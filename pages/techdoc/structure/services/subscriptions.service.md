@@ -30,15 +30,21 @@ You can add subscription products into cart and order like any other product.
 
 Subscription service holds logic to find this type of products from orders and convert them them into subscription records. That way it's more easy to track and manage related actions - agreements and regular payments, orders for regular payments, invoices and regular checking up with notifications.
 
-## Processes and flows
+## Code flows
 
 Subscriptions have 3 triggers, that contain processes that we will try to explain deeper in this block:
 1. **ordered** - when ordered and agreed to regular payments.
 2. **paid** - received payment.
 3. **CRON check** - checks for subscriptions with missing or late payments.
 
-### Process of ordering subscription product
-![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/structure/subscription-flow-ordered.png)
+### Flow #1 - ordering subscription product
+After adding product to cart:
+1. **order is finished** (steps 1-8) - that means backend saved order and products were converted to subscription. Frontend displays information that order was finished.
+2. **payment approval url** (steps 8-10) - frontend asks frontend for payment approval url to redirect. If needed, backend makes requests for required data in background and returns payment approval url to frontend.
+3. **redirect and approval** (steps 11-12) - after frontend received url, user is redirected to third-party payment supplier site (eg. PayPal) to approve the payment (for product or regular payment).
+4. After user approved payment there, is redirected back to our shop url (defined on suppliers site)
+
+![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/structure/services/subscription-flow-ordered.png)
 
 
 Next paragraphs will try to explain logic of some selected parts of this service.

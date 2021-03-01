@@ -37,15 +37,27 @@ Subscriptions have 3 triggers, that contain processes that we will try to explai
 2. **paid** - received payment.
 3. **CRON check** - checks for subscriptions with missing or late payments.
 
-### Flow #1 - ordering subscription product
+### Flow map #1 - ordering subscription product
 After adding product to cart:
 1. **order is finished** (steps 1-8) - that means backend saved order and products were converted to subscription. Frontend displays information that order was finished.
 2. **payment approval url** (steps 8-10) - frontend asks frontend for payment approval url to redirect. If needed, backend makes requests for required data in background and returns payment approval url to frontend.
-3. **redirect and approval** (steps 11-12) - after frontend received url, user is redirected to third-party payment supplier site (eg. PayPal) to approve the payment (for product or regular payment).
-4. After user approved payment there, is redirected back to our shop url (defined on suppliers site)
+3. **redirect and approval** (steps 11-12) - after frontend received url, user is redirected to third-party payment provider site (eg. PayPal) to approve the payment (for product or regular payment).
+4. **payment processing** (steps 12-14) - user approved payment and is redirected back to our shop url (defined on payment provider's site). After that order and related data are updated and user is redirected to detail of order.
+5. **more approvals (optional)** (return to step 8) - if cart contains more than one subscription or combination of product and subscription, user has to approve all these parts separately. Frontend will asks for next approval url and whole process automatically goes again from step 8, stoping only when user needs to make action. If only one subscription was in cart and nothing more (another subscription or product), it stays on order detail page.
 
 ![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/structure/services/subscription-flow-ordered.png)
 
+### Flow map #2 - subscription was paid
+
+StretchShop has defined webhook url, that listens to messages from payment provider. After message was received and verified, it starts the process of updating related subscription and order.
+
+![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/structure/services/subscription-flow-paid.png)
+
+### Flow map #3 - CRON check
+
+Checks for subscriptions, that are active, but not paid and stops them.
+
+# Code notes
 
 Next paragraphs will try to explain logic of some selected parts of this service.
 

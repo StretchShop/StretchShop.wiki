@@ -10,7 +10,7 @@ Cart is created for every user and visitor. It's stored in a separate cookie and
 
 Next paragraphs will try to explain logic of some selected parts of this service.
 
-## crons
+## CRONs
 
 ## actions
 

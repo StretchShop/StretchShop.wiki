@@ -32,10 +32,10 @@ Subscription service holds logic to find this type of products from orders and c
 
 ## Code flows
 
-Subscriptions have 3 triggers, that contain processes that we will try to explain deeper in this block:
+Subscriptions have 3 triggers, that contain processes that we try to explain deeper in this block:
 1. **ordered** - when ordered and agreed to regular payments.
 2. **paid** - received payment.
-3. **CRON check** - checks for subscriptions with missing or late payments.
+3. **check** - checks for subscriptions with missing or late payments.
 
 ### Flow map #1 - ordering subscription product
 After adding product to cart:
@@ -49,16 +49,39 @@ After adding product to cart:
 
 ### Flow map #2 - subscription was paid
 
-StretchShop has defined webhook url, that listens to messages from payment provider. After message was received and verified, it starts the process of updating related subscription and order.
+StretchShop has defined webhook url in its API, that listens to messages from payment provider. After message was received and verified, it starts the process of updating related subscription and order.
 
 ![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/structure/services/subscription-flow-paid.png)
 
-### Flow map #3 - CRON check
+### Flow map #3 - check
 
-Checks for subscriptions, that are active, but not paid and stops them.
+Regularly checks for subscriptions, that are active, but not paid and stops them.
+
+![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/structure/services/subscription-flow-check.png)
 
 # Code notes
 
 Next paragraphs will try to explain logic of some selected parts of this service.
 
-## Settings
+
+## CRONs
+
+Regular actions that run on specific time
+
+### SubscriptionsCheck
+Regular action that runs checkSubscriptions() - deactivates subscriptions that are active but not paid. See part "Flow map #3 - check" for scheme.
+
+## Actions
+
+### orderToSubscription
+Converts order to subscriptions. Picks order items (products) that have type set to "subscription", gets its subscription settings and creates new subscription from it.
+
+### checkSubscriptions
+Gets subscriptions that were not paid in time, that did not end, but have status set to active. Then suspend them by changing their status and suspending them at the payment supplier.
+
+### save
+If object to save have ID parameter, existing record with same ID is updated. If it has no ID, it is inserted as new record.
+
+### calculateDates
+Calculated dates of expected next payment and end of the subscription.
+

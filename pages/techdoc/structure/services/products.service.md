@@ -4,4 +4,4 @@
 
 # Products service
 
-This service holds logic for subscriptions - regular payments for services or products.
+This service holds the logic for products - the very basic part of every e-commerce solution.

@@ -26,5 +26,5 @@ In this version, StretchShop consists these services (in alphabetical order):
 - [Orders](https://github.com/StretchShop/StretchShop/wiki/orders.service) - business logic for order and its payments.
 - [Pages](https://github.com/StretchShop/StretchShop/wiki/pages.service) - static or dynamic information.
 - [Products](https://github.com/StretchShop/StretchShop/wiki/products.service) - items that can be add to cart and ordered.
-- [Subscriptions](https://github.com/StretchShop/StretchShop/wiki/subscriptions.service) - logic of regular re-ordering.
+- [Subscriptions](https://github.com/StretchShop/StretchShop/wiki/subscriptions.service) - logic of regular re-ordering and payment.
 - [Users](https://github.com/StretchShop/StretchShop/wiki/users.service) - user management (registration, login).

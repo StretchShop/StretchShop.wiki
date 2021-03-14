@@ -3,3 +3,5 @@
 [Services](https://github.com/StretchShop/StretchShop/wiki/Services)
 
 # Categories service
+
+This service contains logic for listing 

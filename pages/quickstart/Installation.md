@@ -8,10 +8,9 @@
 
 If you prefer video over text, this one describes the NPM installation:
 
-![StretchShop Installation](https://www.youtube.com/watch?v=OfzU6--DjvM)
-https://www.youtube.com/watch?v=OfzU6--DjvM 
+[![StretchShop Installation](https://img.youtube.com/vi/OfzU6--DjvM/0.jpg)](https://www.youtube.com/watch?v=OfzU6--DjvM)
 
-See StretchShop Youtube Channel to see more https://www.youtube.com/channel/UCWge8fht1i0Wp0q2g9q2t6Q
+Visit StretchShop Youtube Channel to see more https://www.youtube.com/channel/UCWge8fht1i0Wp0q2g9q2t6Q
 
 ## **NPM**
 

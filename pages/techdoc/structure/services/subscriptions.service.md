@@ -49,7 +49,7 @@ After adding product to cart:
 
 ### Flow map #2 - subscription was paid
 
-StretchShop has defined webhook url in its API, that listens to messages from payment provider. After message was received and verified, it starts the process of updating related subscription and order.
+StretchShop has defined web hook url in its API, that listens to messages from payment provider. After message was received and verified, it starts the process of updating related subscription and order.
 
 ![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/structure/services/subscription-flow-paid.png)
 

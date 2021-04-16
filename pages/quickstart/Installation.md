@@ -6,6 +6,13 @@
 2. [Docker](#docker) - **latest StretchShop container** for quick demo or if you don't need customization.
 3. [Git](#git) - **for contributors** and everyone who like to see the code.
 
+If you prefer video over text, this one describes the NPM installation:
+
+![StretchShop Installation](https://www.youtube.com/watch?v=OfzU6--DjvM)
+https://www.youtube.com/watch?v=OfzU6--DjvM 
+
+See StretchShop Youtube Channel to see more https://www.youtube.com/channel/UCWge8fht1i0Wp0q2g9q2t6Q
+
 ## **NPM**
 
 Before trying to run app using npm, make sure you have:

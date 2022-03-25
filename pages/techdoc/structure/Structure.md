@@ -31,7 +31,7 @@ This repository contains all you need for backend development and production. He
   - pages/
   - pdftemplates/
   - routes/
-  - settings/
+  - [settings](https://github.com/StretchShop/StretchShop/wiki/Settings)/
 * [services](https://github.com/StretchShop/StretchShop/wiki/Services)/
 * tests/
 * .env

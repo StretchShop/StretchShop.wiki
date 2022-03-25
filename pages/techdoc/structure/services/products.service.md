@@ -32,3 +32,10 @@ In short let's describe some of the product model properties:
 - `categories` is array of categories that can display the product represented their url slug strings.
 - `activity` is optional with start and end dates and enables to show or hide product for visitors and users on specific dates. Administrators would always see these products.
 
+## Services
+
+### productsList
+List products in category. The most common way of listing.
+
+### findWithCount
+List pages by specific filter.

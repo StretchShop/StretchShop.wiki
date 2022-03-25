@@ -5,7 +5,7 @@
 
 Services are the main blocks when it comes to business logic.
 
-For every part of business, there is a service, with a model and related business logic. Every service, has its own file (*.service.js).
+For every part of business, there is a service, with a model and related business logic. Service can be defined as single file (best for simple ones), or folder with complex structure. Every service, is defined by actions file (something like controller *.service.js) and related files (methods, helpers, ...). It all can be also stored in single file for smaller services.
 
 Every service has defined its:
  - name - simple string that matches the first part of file name.

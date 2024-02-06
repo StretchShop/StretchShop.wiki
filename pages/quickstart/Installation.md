@@ -80,7 +80,7 @@ Before trying to run app from docker image, make sure you have:
 3. `docker container run -d -p 27017:27017 --name mongo mongo` to run it. It's not running on port 27017, added to Docker's default bridge network and available from 172.17.0.2:27017 .
 4. `docker pull wradgio/stretchshop:latest` to get latest StretchShop container.
 5. Before we can let StretchShop run, we have to direct it to environment file. You can get one from StretchShop repo using `curl -o .env https://raw.githubusercontent.com/StretchShop/StretchShop/master/docker/mono/docker-compose.env` and update it like this:
-    1. comment row with TRANSPORTER so it looks like this: `# TRANSPORTER=nats://yourNATSname:yourNATSpassword@nats-server:4222`
+    1. comment row with TRANSPORTER so it looks like this: `#TRANSPORTER=nats://yourNATSname:yourNATSpassword@nats-server:4222`
     2. update the row with MONGO_URI to use bridge network IP mentioned before, should look like this: `MONGO_URI=mongodb://localhost:27017/stretchshop_demo`
 6. `sudo docker container run -p 3000:3000 --env-file .env --rm --name stretchshop-test wradgio/stretchshop:latest` to run StretchShop in very basic form without data and custom resources.
 7. see it on http://localhost:3000 .

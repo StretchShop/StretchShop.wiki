@@ -5,6 +5,8 @@
 
 Services are the main blocks when it comes to business logic.
 
+See **[Architecture](https://github.com/StretchShop/StretchShop/wiki/Architecture)** for diagrams of request flow, inter-service calls, mixins, and deployment modes.
+
 For every part of business, there is a service, with a model and related business logic. Service can be defined as single file (best for simple ones), or folder with complex structure. Every service, is defined by actions file (something like controller *.service.js) and related files (methods, helpers, ...). It all can be also stored in single file for smaller services.
 
 Every service has defined its:

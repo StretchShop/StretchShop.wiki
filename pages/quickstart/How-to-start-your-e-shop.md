@@ -51,18 +51,18 @@ Most of the setup is done using JSON objects and their properties - means you sh
 To customize your shop, you need to change:
 - environment variables:
     - open `./.env` file.
-    - change your environment variables - required are those related to mongoDB, Recaptcha, google analytics, PayPal. For more details visit [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup).
+    - change your environment variables - required are those related to MongoDB, reCAPTCHA, Google Analytics, and Stripe. For more details visit [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup).
 - business settings:
-    - open `./resources/settings/business.js` file.
+    - open `./resources/settings/business.json` file.
     - change `company` and `taxData` according to your company's.
     - for more details visit [Business settings](https://github.com/StretchShop/StretchShop/wiki/Business-settings).
 - order settings:
-    - open `./resources/settings/order.js` file.
+    - open `./resources/settings/orders.json` file.
     - change `deliveryMethods` - array of delivery methods, their prices and to what type of products they are related.
-    - change `paymentMethods` - array of delivery methods, their prices and to what type of products they are related.
+    - change `paymentMethods` - array of payment methods, their prices and to what type of products they are related.
     - for more details visit [Order settings](https://github.com/StretchShop/StretchShop/wiki/Order-settings).
-- languages, countries and currencies in `./resources/settings/locals-default.js`. For more details visit [Locals](https://github.com/StretchShop/StretchShop/wiki/Locals-settings).
-- you may want to change navigation in `./resources/navigation/navigation-main.js` and `./resources/navigation/navigation-footer.js`. For more details visit [Navigation](https://github.com/StretchShop/StretchShop/wiki/Navigation).
+- languages, countries and currencies in `./resources/settings/locals.json`. For more details visit [Locals](https://github.com/StretchShop/StretchShop/wiki/Locals-settings).
+- you may want to change navigation in `./resources/navigation/navigation-main.json` and `./resources/navigation/navigation-footer.json`. For more details visit [Navigation](https://github.com/StretchShop/StretchShop/wiki/Navigation).
 
 You may also need to setup or customize other files:
 - files inside `./resources/` directory:

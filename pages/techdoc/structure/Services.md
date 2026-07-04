@@ -7,7 +7,7 @@ Services are the main blocks when it comes to business logic.
 
 See **[Architecture](https://github.com/StretchShop/StretchShop/wiki/Architecture)** for diagrams of request flow, inter-service calls, mixins, and deployment modes.
 
-For every part of business, there is a service, with a model and related business logic. Service can be defined as single file (best for simple ones), or folder with complex structure. Every service, is defined by actions file (something like controller *.service.js) and related files (methods, helpers, ...). It all can be also stored in single file for smaller services.
+For every part of business, there is a service, with a model and related business logic. A service can be defined as a single file (best for simple ones), or as a folder with a modular structure. Every service is defined by an actions file (`*.service.js`) and related files (methods, mixins, models). Smaller services can keep everything in a single file.
 
 Every service has defined its:
  - name - simple string that matches the first part of file name.
@@ -17,14 +17,31 @@ Every service has defined its:
  - methods - private functions specific for that service.
  - events - trigger that will be called when event is called.
 
+## Service folder convention
+
+Complex services split logic into focused modules:
+
+```
+services/<name>/
+  <name>.service.js    # entry point, settings, action wiring
+  methods/             # private method modules
+  mixins/              # action and behavior mixins
+  models/              # data models (orders service)
+  constants/           # shared constants (orders service)
+```
+
+Services following this pattern: **orders**, **cart**, **products**, **categories**, **pages**, **users**, **subscriptions**, **api**.
+
+Simpler services like **metrics** remain a single file.
+
 ## List of services
 
-In this version, StretchShop consists these services (in alphabetical order):
+StretchShop consists of these services (in alphabetical order):
 
 - [API](https://github.com/StretchShop/StretchShop/wiki/api.service) - gateway service for calls from outside.
 - [Cart](https://github.com/StretchShop/StretchShop/wiki/cart.service) - service to handle cart actions.
 - [Categories](https://github.com/StretchShop/StretchShop/wiki/categories.service) - grouping products and pages.
-- [Metrics](https://github.com/StretchShop/StretchShop/wiki/metrics.service) - collects a lot of internal & process values (eg. logs).
+- [Metrics](https://github.com/StretchShop/StretchShop/wiki/metrics.service) - health checks and Prometheus metrics.
 - [Orders](https://github.com/StretchShop/StretchShop/wiki/orders.service) - business logic for order and its payments.
 - [Pages](https://github.com/StretchShop/StretchShop/wiki/pages.service) - static or dynamic information.
 - [Products](https://github.com/StretchShop/StretchShop/wiki/products.service) - items that can be add to cart and ordered.

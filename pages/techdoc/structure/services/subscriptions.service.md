@@ -41,7 +41,7 @@ Subscriptions have 3 triggers, that contain processes that we try to explain dee
 After adding product to cart:
 1. **order is finished** (steps 1-8) - that means backend saved order and products were converted to subscription. Frontend displays information that order was finished.
 2. **payment approval url** (steps 8-10) - frontend asks frontend for payment approval url to redirect. If needed, backend makes requests for required data in background and returns payment approval url to frontend.
-3. **redirect and approval** (steps 11-12) - after frontend received url, user is redirected to third-party payment provider site (eg. PayPal) to approve the payment (for product or regular payment).
+3. **redirect and approval** (steps 11-12) - after frontend received url, user is redirected to Stripe Checkout to approve the payment (for product or regular payment).
 4. **payment processing** (steps 12-14) - user approved payment and is redirected back to our shop url (defined on payment provider's site). After that order and related data are updated and user is redirected to detail of order.
 5. **more approvals (optional)** (return to step 8) - if cart contains more than one subscription or combination of product and subscription, user has to approve all these parts separately. Frontend will asks for next approval url and whole process automatically goes again from step 8, stoping only when user needs to make action. If only one subscription was in cart and nothing more (another subscription or product), it stays on order detail page.
 

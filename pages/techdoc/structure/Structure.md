@@ -13,27 +13,30 @@ For a visual overview of how services connect, see **[Architecture](https://gith
 
 This repository contains all you need for backend development and production. Here is the structure of this repository (click items with link to learn more about them):
 
-* demo/
-* docker/
-  - micro/
-  - mono/
-* mixins/
+* `demo/` — demo data installer (`demo.js`, runs on `postinstall`)
+* `docker/`
+  - `mono/` — single-container deployment
+  - `micro/` — one container per service
+  - `mixed/` — hybrid service grouping
+* `mixins/` — shared code composed into services
+* `data/` — NeDB fallback files for development without MongoDB
+* `test/` — Jest unit tests
+* `Dockerfile` — multistage production image (Node 22 Alpine)
 * *node_modules/*
-* public/
-  - assets/
-  - css/
-  - fonts/
-  - img/
-  - js/
-  - index.html
-  - project_dictionary
-* resources/
-  - emails/
-  - navigation/
-  - pages/
-  - pdftemplates/
-  - routes/
-  - [settings](https://github.com/StretchShop/StretchShop/wiki/Settings)/
+* `public/`
+  - `app/` — pre-built Vue SPA bundles (source in separate `stretchshop-front-vue` repo)
+  - `assets/` — static assets (logos, uploads)
+  - `index.html` — SPA entry point
+  - `project_dictionary.json` — frontend translation dictionary
+* `resources/`
+  - `emails/` — Handlebars email templates per language
+  - `navigation/` — main and footer navigation JSON
+  - `pages/` — CMS page content
+  - `pdftemplates/` — invoice PDF templates
+  - `routes/` — API route definitions (`apiV1.js`)
+  - [settings](https://github.com/StretchShop/StretchShop/wiki/Settings)/ — business, locals, orders JSON
 * [services](https://github.com/StretchShop/StretchShop/wiki/Services)/
-* tests/
-* .env
+  - `<name>/` — per-service folder with `methods/`, `mixins/`, and optionally `models/`, `constants/`
+* `.env` — environment configuration
+
+For frontend development workflow, see [Frontend](https://github.com/StretchShop/StretchShop/wiki/Frontend).

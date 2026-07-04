@@ -32,8 +32,8 @@ These are scenarios, that should be tested for StretchShop. Every test can be re
 2. Add service to cart from list of services
 
 ## 8. Order product & service
-1. Order product & service you have in cart until redirected to PayPal
-2. Try to order only product & only service until redirected to PayPal
+1. Order product & service you have in cart until redirected to Stripe Checkout
+2. Try to order only product & only service until redirected to Stripe Checkout
 3. See your order in list of orders and see detail
 
 ## 9. Edit user settings & addresses

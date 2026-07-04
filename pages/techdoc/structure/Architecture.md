@@ -12,25 +12,28 @@ All HTTP traffic enters the **api** gateway (`moleculer-web`, default port `3000
 
 ```mermaid
 flowchart TB
-  Browser["Browser / SPA<br/>public/"]
+  Browser["Browser / SPA<br/>public/app/"]
   API["api<br/>moleculer-web · :3000"]
   Domain["Domain services<br/>users · products · cart · …"]
   Mongo[(MongoDB<br/>moleculer-db)]
+  Redis[(Redis<br/>production cache)]
   Stripe["Stripe<br/>webhooks / payments"]
 
   Browser --> API
   API --> Domain
   Domain --> Mongo
+  Domain --> Redis
   Stripe --> API
   Domain --> Stripe
 ```
 
 | Layer | Component | Role |
 |--------|-----------|------|
-| Client | Browser / SPA | Compiled frontend from `public/`, HTML5 history fallback |
-| Gateway | `api` | REST `/api/v1`, CORS, JWT, static assets, global search |
+| Client | Browser / SPA | Compiled frontend from `public/app/`, HTML5 history fallback |
+| Gateway | `api` | REST `/api/v1`, CORS, JWT, static assets, global search, `/health` |
 | Domain | Moleculer services | Business logic (see below) |
 | Data | MongoDB | Collections per service via `mixins/db.mixin.js` |
+| Cache | Redis / Memory | Shared action cache; Redis in production microservices |
 | External | Stripe | Payment intents; raw webhooks at `/apis/v1/order/payment/webhook-raw` |
 
 ## Service dependency graph
@@ -49,6 +52,7 @@ flowchart TB
   cart[cart]
   orders["orders<br/>Stripe · PDF"]
   subscriptions[subscriptions]
+  metrics[metrics]
   Mongo[(MongoDB)]
 
   Client --> API
@@ -59,6 +63,7 @@ flowchart TB
   API --> cart
   API --> orders
   API --> subscriptions
+  API --> metrics
 
   cart --> products
   orders --> cart
@@ -98,8 +103,7 @@ Dashed edge: **subscriptions** and **orders** call each other during billing lif
 | [cart](https://github.com/StretchShop/StretchShop/wiki/cart.service) | `cart` | Session cart, line items |
 | [orders](https://github.com/StretchShop/StretchShop/wiki/orders.service) | `orders` | Checkout, invoices, Stripe payments |
 | [subscriptions](https://github.com/StretchShop/StretchShop/wiki/subscriptions.service) | `subscriptions` | Recurring billing lifecycle |
-
-The [metrics](https://github.com/StretchShop/StretchShop/wiki/metrics.service) service is a lightweight Moleculer node; Prometheus metrics are also exposed from `moleculer.config.js` on port `3030` at `/metrics`.
+| [metrics](https://github.com/StretchShop/StretchShop/wiki/metrics.service) | — | Health checks, Prometheus metrics |
 
 ## Shared mixins (`mixins/`)
 
@@ -108,13 +112,18 @@ Mixins are composed into services — they are not separate Moleculer nodes.
 | Mixin | Used by | Purpose |
 |-------|---------|---------|
 | `db.mixin` | All DB services | Mongo adapter via `moleculer-db` |
+| `env.helpers` | api, orders, users, moleculer.config | Secret validation, Redis cacher config |
 | `helpers.mixin` | api, users, orders, products, … | Shared utilities |
 | `settings.mixin` | api, products, orders, users | `resources/settings/*.json` |
 | `cache.cleaner.mixin` | products, cart, orders, … | Event-driven cache invalidation |
 | `price.levels.mixin` | products, orders, users, pages | Tiered pricing |
-| `payments.stripe.mixin` | orders | Payment intents and Stripe API |
 | `email.mixin` | users | Nodemailer templates |
 | `pdfprint.mixin` | orders | Handlebars → PDF invoices |
+| `validate.address.mixin` | orders, users | Address validation |
+| `file.helpers.mixin` | api, products | File upload helpers |
+| `subproject.helper` | api | Subproject path resolution |
+
+Stripe payment mixins live under `services/orders/mixins/` (`payments.stripe.*`, `payments.webhook.mixin`).
 
 ## API surface (`resources/routes/apiV1.js`)
 
@@ -122,6 +131,7 @@ Mounted at `/api/v1` by the api service (authentication enabled on that route gr
 
 | Area | Example routes |
 |------|----------------|
+| Health | `GET /health` → `metrics.health` |
 | Commerce | `/cart`, `/products`, `/category`, `/order`, `/subscription` |
 | Content and admin | `/pages`, `/users`, `/user`, `/find`, `/settings`, `/coredata` |
 | Payments | `/order/payment/:supplier/:action`; Stripe raw webhook under `/apis/v1/order/payment/webhook-raw` |
@@ -131,8 +141,9 @@ See [API](https://github.com/StretchShop/StretchShop/wiki/API) for endpoint docu
 
 ## Shared infrastructure
 
-- **Broker:** Moleculer `0.15`, namespace `stretchshop`, in-memory cacher
-- **Observability:** Prometheus reporter (`:3030/metrics`), console tracing (development)
+- **Broker:** Moleculer `0.15`, namespace `stretchshop`
+- **Cacher:** In-memory (development, monolith) or Redis (production microservices when `TRANSPORTER` is set) — configured in `mixins/env.helpers.js` via `getCacherConfig()`
+- **Observability:** `GET /health` (broker, Mongo, transporter, Redis probes), Prometheus reporter (`:3030/metrics`), console tracing (development)
 - **Resources:** `resources/routes/`, `resources/settings/`, `resources/pdftemplates/`
 - **Configuration:** `moleculer.config.js`, `.env` (see [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup))
 
@@ -141,11 +152,11 @@ See [API](https://github.com/StretchShop/StretchShop/wiki/API) for endpoint docu
 | Mode | How | Notes |
 |------|-----|-------|
 | Development | `npm run dev` | All services in one process (`moleculer-runner --hot services`) |
-| Docker monolith | `docker/mono/` | Single container, all services |
-| Docker micro | `docker/micro/` | One container per service, **Mongo**, **NATS**, **Traefik** |
-| Docker mixed | `docker/mixed/` | Hybrid layout |
+| Docker monolith | `docker/mono/` | Single container + Mongo 7 + NATS + Redis + Traefik |
+| Docker micro | `docker/micro/` | One container per service; Mongo, NATS, Redis, Traefik required |
+| Docker mixed | `docker/mixed/` | Hybrid grouping (api+users+metrics / catalog / commerce) |
 
-For scalability background see [Scalability](https://github.com/StretchShop/StretchShop/wiki/Scalability).
+Traefik exposes port `3100` in Docker stacks. For scalability background see [Scalability](https://github.com/StretchShop/StretchShop/wiki/Scalability).
 
 ## Related pages
 

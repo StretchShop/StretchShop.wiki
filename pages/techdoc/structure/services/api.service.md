@@ -4,46 +4,56 @@
 
 # API service
 
-This is gateway service for calls from outside. While backend services can reach each other without need of any gateway, any calls from outside have to go here to reach service action. It mostly listens and redirects requests.
+Gateway service for all external HTTP traffic. Routes requests to domain services via Moleculer actions. Built on `moleculer-web`.
 
-Next paragraphs will try to explain logic of some selected parts of this service.
+## Module structure
+
+```
+services/api/
+├── api.service.js
+└── methods/
+    ├── core.methods.js
+    ├── helpers.methods.js
+    └── settings.methods.js
+```
 
 ## Settings
 
-Settings are crucial part of API service and strongly affect how applications works. They are closely bound to `.env` environment variables.
+Settings strongly affect how the application works and are bound to `.env` variables.
 
-### https
+| Setting | Description |
+|---------|-------------|
+| `https` | Direct HTTPS (development only; use reverse proxy in production) |
+| `cors` | CORS headers for development hot-reload |
+| `port` | Listen port (default `3000`) |
+| `routes` | Route definitions including `/api/v1`, `/health`, webhooks |
+| `assets` | Static file serving from `public/` |
 
-Settings to use if you need to run StretchShop with https. For production environment it's recommended to NOT use this option, but have your StretchShop running behind some proxy server.
+## Special routes
 
-### cors
-
-Use CORS settings to setup your development environment with hot-reload option. When deployed, both backend and frontend should run on same domain and you don't need CORS settings.
-
-### port
-
-Port on which StretchShop API service would be listening.
-
-### routes
-
-Routes that API is listening, handling and if set, redirecting to services to process.
-
-### assets
-
-Path to directory with assets (eg. compiled frontend).
+| Route | Handler | Notes |
+|-------|---------|-------|
+| `GET /health` | `metrics.health` | No authentication; infrastructure health probe |
+| `/api/v1/*` | Domain services | JWT authentication enabled |
+| `/apis/v1/order/payment/webhook-raw` | Stripe webhook | Raw body parser; note `apis` not `api` |
+| `/*` (fallback) | SPA static files | `connect-history-api-fallback` for Vue router |
 
 ## Methods
 
-Methods in API service are used mostly to process very basic data received from requests or returned from other services.
-
 ### authorize
 
-With JWT, https and secured cookies as main authorization techniques, 
+JWT-based authentication with HTTPS and signed cookies (`COOKIES_KEY`).
 
 ### processUpload
 
-Logic of global processing of incoming file uploads and saving them into folder for static files, that can be served by separate server. Every service has its own directory with files organized into folders.
+Global file upload handler. Saves files to the assets directory organized by service and entity type.
 
 ### afterCallAction
 
-Method that is called after request has been process by action and is ready to be output. It can be used for example by Server Side Renderer to create static entrances of frontend application.
+Post-processing hook called after an action completes. Can be used for server-side rendering of static frontend entries.
+
+## Related pages
+
+- [API](https://github.com/StretchShop/StretchShop/wiki/API) — REST endpoint overview and Swagger link
+- [Architecture](https://github.com/StretchShop/StretchShop/wiki/Architecture) — request flow diagram
+- [metrics.service](https://github.com/StretchShop/StretchShop/wiki/metrics.service) — health check details

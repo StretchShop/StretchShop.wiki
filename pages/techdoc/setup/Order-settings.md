@@ -3,109 +3,62 @@
 
 # Orders settings
 
-Setup data for delivery and payment and destination where order data are being sent (eg. to get them into expedition center).
+Setup data for delivery and payment methods. Order forwarding to an external system (e.g. expedition center) is configured via environment variables — see [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup) (`SENDING_ORDER_*`).
 
-`./resources/settings/orders.js`
+`./resources/settings/orders.json`
+
+## Delivery methods
+
+```json
+{
+  "codename": "courier",
+  "type": "physical",
+  "name": {
+    "en": "Courier",
+    "sk": "Kuriér",
+    "de": "Kurier",
+    "es": "Mensajería"
+  },
+  "prices": [
+    { "range": { "from": 0, "to": 500 }, "price": 5, "tax": 0.2 },
+    { "range": { "from": 500, "to": 1000000 }, "price": 0 }
+  ]
+}
 ```
-"use strict";
-require("dotenv").config();
 
-module.exports = {
-	sendingOrder: { // send your order for further processing - eg. stock sync
-		url: process.env.SENDING_ORDER_URL,
-		port: process.env.SENDING_ORDER_PORT,
-		login: process.env.SENDING_ORDER_LOGIN,
-		password: process.env.SENDING_ORDER_PWD
-	},
-	deliveryMethods: [
-		{
-			codename: "personaly",
-			type: "physical",
-			name: {
-				"en": "Personaly on Branch",
-				"sk": "Osobne na Pobočke"
-			},
-			prices: [
-				{
-					"range": {"from": 0, "to": 1000000},
-					"price": 0
-				}
-			]
-		},
-		{
-			codename: "courier",
-			type: "physical",
-			name: {
-				"en": "Courier",
-				"sk": "Kuriér"
-			},
-			prices: [
-				{
-					"range": {"from": 0, "to": 500},
-					"price": 5
-				},
-				{
-					"range": {"from": 500, "to": 1000000},
-					"price": 0
-				}
-			]
-		},
-		{
-			codename: "download",
-			type: "digital",
-			name: {
-				"en": "Download",
-				"sk": "Stiahnuť"
-			},
-			prices: [
-				{
-					"range": {"from": 0, "to": 500},
-					"price": 5
-				},
-				{
-					"range": {"from": 500, "to": 1000000},
-					"price": 0
-				}
-			]
-		}
-	],
-	paymentMethods: [
-		{
-			codename: "cod",
-			type: "product",
-			name: {
-				"en": "Cash On Delivery",
-				"sk": "Platba Pri Doručení"
-			},
-			prices: [
-				{
-					"range": {"from": 0, "to": 500},
-					"price": 10
-				},
-				{
-					"range": {"from": 500, "to": 1000000},
-					"price": 2
-				}
-			]
-		},
-		{
-			codename: "online_paypal_paypal",
-			name: {
-				"en": "Pay online with Paypal (Card, PayPal)",
-				"sk": "Zaplatiť online cez Paypal (Karta, PayPal)",
-			},
-			prices: [
-				{
-					"range": {"from": 0, "to": 500},
-					"price": 2
-				},
-				{
-					"range": {"from": 500, "to": 1000000},
-					"price": 0
-				}
-			]
-		}
-	]
-};
+## Payment methods
 
+Online payments use Stripe. Cash on delivery (`cod`) and Stripe (`online_stripe`) are the default methods:
+
+```json
+{
+  "codename": "online_stripe",
+  "name": {
+    "en": "Pay online with Stripe (Card, PayPal)",
+    "sk": "Zaplatiť online cez Stripe (Karta, PayPal)",
+    "de": "Online mit Stripe bezahlen (Karte, PayPal)",
+    "es": "Pagar online con Stripe (Tarjeta, PayPal)"
+  },
+  "prices": [
+    { "range": { "from": 0, "to": 500 }, "price": 2, "tax": 0.2 },
+    { "range": { "from": 500, "to": 1000000 }, "price": 0 }
+  ]
+}
 ```
+
+## Stripe payment actions
+
+The `availablePaymentActions` array lists enabled Stripe integrations:
+
+```json
+"availablePaymentActions": [
+  "stripeOrderPaymentintent",
+  "stripeOrderSubscription",
+  "stripeOrderNotification",
+  "stripeWebhook"
+]
+```
+
+Configure Stripe API keys in `.env` — see [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup).
+
+For delivery/payment type matching to product subtypes, see [Settings](https://github.com/StretchShop/StretchShop/wiki/Settings).

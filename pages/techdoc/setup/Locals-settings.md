@@ -3,54 +3,33 @@
 
 # Locals settings
 
-Setup shop languages, countries and currencies.
+Setup shop languages, countries, and currencies.
 
-`./resources/settings/locals-default.js`
-```
-"use strict";
+`./resources/settings/locals.json`
 
-module.exports = {
-	lang: "en",
-	langs: [
-		{ code: "sk", longCode: "sk-SK", name: "Slovenčina" },
-		{ code: "en", longCode: "en-US", name: "English" }
-	],
-	country: "sk",
-	countries: [
-		{ "name":"Austria", "code":"at" },
-		{ "name":"Belgium", "code": "be" },
-		{ "name":"Bulgaria", "code": "bg" },
-		{ "name":"Canada", "code":"ca" },
-		{ "name":"Croatia", "code": "hr" },
-		{ "name":"Cyprus", "code": "cy" },
-		{ "name":"Czechia", "code":"cz" },
-		{ "name":"Denmark", "code":"dk" },
-		{ "name":"Estonia", "code":"ee" },
-		{ "name":"Finland", "code":"fi" },
-		{ "name":"France", "code":"fr" },
-		{ "name":"Germany", "code":"de" },
-		{ "name":"Greece", "code":"gr" },
-		{ "name":"Hungary", "code":"hu" },
-		{ "name":"Ireland", "code":"ie" },
-		{ "name":"Italy", "code":"it" },
-		{ "name":"Lithuania", "code":"lt" },
-		{ "name":"Luxembourg", "code":"lu" },
-		{ "name":"Malta", "code":"mt" },
-		{ "name":"Netherlands", "code":"nl" },
-		{ "name":"Poland", "code":"pl" },
-		{ "name":"Portugal", "code":"pt" },
-		{ "name":"Romania", "code":"ro" },
-		{ "name":"Slovakia", "code": "sk" },
-		{ "name":"Slovania", "code": "si" },
-		{ "name":"Spain", "code":"es" },
-		{ "name":"Sweden", "code":"se" },
-		{ "name":"United Kingdom", "code":"uk" },
-		{ "name":"United States of America", "code":"us" }
-	],
-	currency: "EUR", // currency codes only in internationaly accepted format, that is accepted by PayPal
-	currencies: [
-		{ code: "EUR", symbol: "€", ratio: 1 },
-		{ code: "USD", symbol: "$", ratio: 1.1 }
-	]
-};
+```json
+{
+  "lang": "en",
+  "langs": [
+    { "code": "sk", "longCode": "sk-SK", "name": "Slovenčina" },
+    { "code": "en", "longCode": "en-US", "name": "English" },
+    { "code": "de", "longCode": "de-DE", "name": "Deutsch" },
+    { "code": "es", "longCode": "es-ES", "name": "Español" }
+  ],
+  "country": "sk",
+  "countries": [
+    { "name": "Slovakia", "code": "sk" },
+    { "name": "Germany", "code": "de" },
+    { "name": "Spain", "code": "es" }
+  ],
+  "currency": "EUR",
+  "currencies": [
+    { "code": "EUR", "symbol": "€", "ratio": 1 },
+    { "code": "USD", "symbol": "$", "ratio": 1.1 }
+  ]
+}
 ```
+
+The `countries` array in the repository lists all supported countries. Currency codes use the internationally accepted 3-character format (see https://www.iban.com/currency-codes) and must be supported by your payment provider (Stripe).
+
+For email templates, PDF invoices, and CMS pages in each language, see [Internationalization](https://github.com/StretchShop/StretchShop/wiki/Internationalization).

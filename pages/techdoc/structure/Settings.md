@@ -48,7 +48,7 @@ Settings for languages and currencies
 
 ### Currency
 
-Default currency code can be set in `currency` parameter, only in internationally accepted 3 characters format - see https://www.iban.com/currency-codes . It is required by PayPal. Set other available currencies with conversion rate (ratio) in `currencies` parameter.
+Default currency code can be set in `currency` parameter, only in internationally accepted 3 characters format - see https://www.iban.com/currency-codes . Currencies must be supported by your payment provider (Stripe). Set other available currencies with conversion rate (ratio) in `currencies` parameter.
 
 
 ## Orders

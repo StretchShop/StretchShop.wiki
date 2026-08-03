@@ -2,7 +2,7 @@
 
 # 4 Roles
 
-StretchShop has 4 basic roles - user, customer, admin, and developer. They differ in what access and privileges they have:
+StretchShop has 4 basic roles — visitor, user, admin, and developer. They differ in access and privileges:
 
 1. **Visitor** - is an unregistered visitor of the webpage and potential customer. He can:
     * View Pages.
@@ -20,11 +20,27 @@ StretchShop has 4 basic roles - user, customer, admin, and developer. They diffe
     * Categories - Create, Update, and Delete.
     * Product - Create, Update, and Delete.
     * Orders - Cancel, Change, or Assign Unpaid Order to Customer (https://github.com/StretchShop/StretchShop/issues/9).
+    * **Impersonate** non-admin users (login as) and restore their own session — see [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation).
+    * Assign **route restrictions** on users — see [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 4. **Developer** - do more technical actions, not suitable for admin:
     * Use API for Pages (Insert, Update, or Delete).
     * Use API for Categories (Insert, Update, or Delete).
     * Use API for Products (Insert, Update, or Delete).
     * Do other changes to data according to access to files and database.
+
+## User types in the data model
+
+Stored on the user document as `type` (and optional `subtype` for price levels):
+
+| `type` | Notes |
+|--------|--------|
+| `user` | Default registered customer |
+| `admin` | Full admin privileges |
+| `author` | Used for some upload/author checks |
+
+`superadmined` is **not** a role — it is a temporary session flag while an admin is impersonating another user.
+
+Admins can also set `restrictions[]` on a user to deny specific API paths. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 
 # KISS *(Keep It Stupid Simple)*
 
@@ -41,6 +57,7 @@ Now how Stretchshop tries to make life easier for all these roles:
 3. **Admin**
     * easy way to edit content.
     * easy way to add products to content.
+    * login as a customer to reproduce issues without sharing passwords.
 4. **Developer**
     * Javascript for backend and frontend.
     * easy way to reach required actions and data after developer authorization.

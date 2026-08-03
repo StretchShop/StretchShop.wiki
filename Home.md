@@ -15,9 +15,11 @@
 3. [Architecture](https://github.com/StretchShop/StretchShop/wiki/Architecture) - request flow, services, mixins, and deployment modes.
 4. [Frontend](https://github.com/StretchShop/StretchShop/wiki/Frontend) - Vue SPA, separate frontend repo, and customization options.
 5. [API](https://github.com/StretchShop/StretchShop/wiki/API) - what is StretchShop API and link to its swagger documentation.
-6. [Scalability](https://github.com/StretchShop/StretchShop/wiki/Scalability) - run your shop as micro-services or monolith, whether you are large or small.
-7. [Assets](https://github.com/StretchShop/StretchShop/wiki/Assets) - recommended way of setting up the assets (images, files, ...).
-8. [Features](https://github.com/StretchShop/StretchShop/wiki/Features) - product, order, and infrastructure feature overview.
+6. [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation) - admin login-as flow, cookies, and restore.
+7. [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions) - per-user API path denylist and frontend meta.
+8. [Scalability](https://github.com/StretchShop/StretchShop/wiki/Scalability) - run your shop as micro-services or monolith, whether you are large or small.
+9. [Assets](https://github.com/StretchShop/StretchShop/wiki/Assets) - recommended way of setting up the assets (images, files, ...).
+10. [Features](https://github.com/StretchShop/StretchShop/wiki/Features) - product, order, and infrastructure feature overview.
 
 ### Philosophy behind code *(passion for asking "why?")*
 1. [Why Stretchshop?](https://github.com/StretchShop/StretchShop/wiki/Why-Stretchshop) - why should you choose Stretchshop?

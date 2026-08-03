@@ -37,6 +37,8 @@
 - Registration, login, profile management
 - Role-based access (visitor, user, admin, developer)
 - Price level discounts by user subtype
+- Admin impersonation (login as non-admin user, restore session)
+- Per-user API route restrictions (path/method denylist)
 
 ## Infrastructure
 

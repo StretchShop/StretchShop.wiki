@@ -58,9 +58,33 @@ CORS_ORIGIN=http://localhost:8080
 
 The API service enables CORS automatically in development mode.
 
+## Auth and admin UI
+
+Session uses HttpOnly cookies plus `Authorization: Token …` for API calls (`src/libs/auth-session.js`).
+
+### Router guards
+
+| Meta | Guard behavior |
+|------|----------------|
+| `requiresAuth` | Redirect to login if not logged in |
+| `requiresAdmin` | Allow if `profile.type === "admin"` **or** `superadmined` (impersonation) |
+| `restricted` | Permission key aligned with backend `user.restrictions` |
+
+Nav items can use `v-restricted-check` to hide links when the user’s `restrictions` include `meta.restricted`. The dedicated restrictions router guard is not fully enforced yet — the **API denylist** is authoritative. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
+
+### Admin impersonation UI
+
+1. Profile → **Administration** → enter a non-admin email → **Login as** (`POST /user/impersonate`).
+2. Header shows an **"A"** badge and **Return to admin**.
+3. Restore via `POST /user/impersonate/restore`.
+
+Details: [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation).
+
 ## Related pages
 
 - [Structure](https://github.com/StretchShop/StretchShop/wiki/Structure) — `public/app/` in repository layout
 - [Internationalization](https://github.com/StretchShop/StretchShop/wiki/Internationalization) — frontend translation workflow
+- [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation)
+- [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions)
 - [api.service](https://github.com/StretchShop/StretchShop/wiki/api.service) — gateway and SPA fallback
 - [How to start your e-shop](https://github.com/StretchShop/StretchShop/wiki/How-to-start-your-e-shop) — frontend customization options

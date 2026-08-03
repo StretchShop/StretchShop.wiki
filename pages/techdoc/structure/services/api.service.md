@@ -12,7 +12,7 @@ Gateway service for all external HTTP traffic. Routes requests to domain service
 services/api/
 ├── api.service.js
 └── methods/
-    ├── core.methods.js
+    ├── core.methods.js       # authenticate, cookies, Set-Cookie merge
     ├── helpers.methods.js
     └── settings.methods.js
 ```
@@ -29,24 +29,37 @@ Settings strongly affect how the application works and are bound to `.env` varia
 | `routes` | Route definitions including `/api/v1`, `/health`, webhooks |
 | `assets` | Static file serving from `public/` |
 
+API route groups use `mappingPolicy: "restrict"` — only explicitly aliased paths are callable.
+
 ## Special routes
 
 | Route | Handler | Notes |
 |-------|---------|-------|
 | `GET /health` | `metrics.health` | No authentication; infrastructure health probe |
-| `/api/v1/*` | Domain services | JWT authentication enabled |
+| `/api/v1/*` | Domain services | JWT / cookie authentication |
+| `POST /api/v1/user/impersonate` | `users.loginAs` | Admin login-as |
+| `POST /api/v1/user/impersonate/restore` | `users.restoreAdmin` | Restore admin session |
 | `/apis/v1/order/payment/webhook-raw` | Stripe webhook | Raw body parser; note `apis` not `api` |
 | `/*` (fallback) | SPA static files | `connect-history-api-fallback` for Vue router |
 
+## Authentication pipeline
+
+1. Resolve JWT from cookie `token` (or Authorization header).
+2. Load user fields including `restrictions`, and propagate impersonation claims (`actAs`, `adminId`, `superadmined`) onto `ctx.meta`.
+3. Enforce per-user path denylist — matching `restrictions` → `RESTRICTION_VIOLATION`. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
+4. Action-level `auth: "required"` rejects missing users.
+
+Cookies are signed with `COOKIES_KEY`. Impersonation may set both `token` and `admin_token` in one response; the gateway merges multiple `Set-Cookie` headers so both survive on non-HTTPS.
+
 ## Methods
 
-### authorize
+### authorize / authenticate
 
-JWT-based authentication with HTTPS and signed cookies (`COOKIES_KEY`).
+JWT-based authentication with HTTPS and signed cookies (`COOKIES_KEY`). Applies role context and route restrictions.
 
 ### processUpload
 
-Global file upload handler. Saves files to the assets directory organized by service and entity type.
+Global file upload handler. Saves files to the assets directory organized by service and entity type. Valid user types for uploads typically include `user`, `author`, and `admin`.
 
 ### afterCallAction
 
@@ -54,6 +67,8 @@ Post-processing hook called after an action completes. Can be used for server-si
 
 ## Related pages
 
-- [API](https://github.com/StretchShop/StretchShop/wiki/API) — REST endpoint overview and Swagger link
+- [API](https://github.com/StretchShop/StretchShop/wiki/API) — REST endpoint overview and OpenAPI
+- [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation)
+- [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions)
 - [Architecture](https://github.com/StretchShop/StretchShop/wiki/Architecture) — request flow diagram
 - [metrics.service](https://github.com/StretchShop/StretchShop/wiki/metrics.service) — health check details

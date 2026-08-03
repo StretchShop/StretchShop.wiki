@@ -132,12 +132,13 @@ Mounted at `/api/v1` by the api service (authentication enabled on that route gr
 | Area | Example routes |
 |------|----------------|
 | Health | `GET /health` → `metrics.health` |
+| Auth / users | `/users/login`, `/user`, `/user/impersonate`, `/user/impersonate/restore` |
 | Commerce | `/cart`, `/products`, `/category`, `/order`, `/subscription` |
 | Content and admin | `/pages`, `/users`, `/user`, `/find`, `/settings`, `/coredata` |
 | Payments | `/order/payment/:supplier/:action`; Stripe raw webhook under `/apis/v1/order/payment/webhook-raw` |
 | Static | SPA fallback from `public/` via `connect-history-api-fallback` |
 
-See [API](https://github.com/StretchShop/StretchShop/wiki/API) for endpoint documentation.
+See [API](https://github.com/StretchShop/StretchShop/wiki/API) for endpoint documentation. Impersonation and path denylists are covered in [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation) and [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 
 ## Shared infrastructure
 

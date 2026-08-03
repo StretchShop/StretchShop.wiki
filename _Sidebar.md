@@ -18,6 +18,8 @@
 - [Architecture](https://github.com/StretchShop/StretchShop/wiki/Architecture)
 - [Services](https://github.com/StretchShop/StretchShop/wiki/Services)
 - [API](https://github.com/StretchShop/StretchShop/wiki/API)
+- [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation)
+- [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions)
 - [Scalability](https://github.com/StretchShop/StretchShop/wiki/Scalability)
 - [Frontend](https://github.com/StretchShop/StretchShop/wiki/Frontend)
 

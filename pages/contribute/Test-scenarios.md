@@ -2,73 +2,182 @@
 
 # Test scenarios
 
-These are scenarios, that should be tested for StretchShop. Every test can be refered by number, eg. 7.1 refers to "_Add product to cart from list of products_".
+These are scenarios that should be tested for StretchShop. Every test can be referred by number, e.g. 7.1 refers to "_Try to login with wrong credentials_".
 
-## 1. Homepage
+There is no `developer` user type in the codebase. Where this checklist mentions a **developer**, it means someone with direct access to the database or tooling (outside the admin UI) — for example to set `user.restrictions`, which the SPA does not expose.
+
+Screenshots below were taken from a local frontend at `http://localhost:8080` and live under `images/contribute/Test-scenarios/`.
+
+## Visitor role
+
+### 1. Homepage
+
+![](images/contribute/Test-scenarios/01-homepage.png)
+
 1. Show content for active language
+2. Switch language in the header and confirm homepage content updates
+3. Switch currency in the header (if multiple currencies are configured)
 
-## 2. Pages
+### 2. Pages
+
+![](images/contribute/Test-scenarios/02-pages.png)
+
 1. Show content for active language
+2. Switch language and confirm page content updates
 
-## 3. Product list with paging & filter
+### 3. Product list with paging & filter
+
+![](images/contribute/Test-scenarios/03-product-list.png)
+
 1. Show list of products for active category
 2. Try paging of active category
-3. Filter products of active category
+3. Sort products using the available options: **Price Ascending**, **Price Descending**, **Latest**, **On Stock Amount**
+4. Filter products of active category (search, price range, property filters)
+5. Add product to cart from list of products (or open detail if the product requires options)
 
-## 4. Product detail & add to cart
+### 4. Product detail & add to cart
+
+![](images/contribute/Test-scenarios/04-product-detail.png)
+
 1. View product detail
 2. Add product to cart from product detail
 
-## 5. Registration
-1. Try to register with missing data (eg. missing email, password not repeated correctly, ...)
-2. Try to register to example@test.tld
+### 5. Order product as guest
 
-## 6. Login
-1. try to login with wrong credentials
-2. try to login with your credentials
+![](images/contribute/Test-scenarios/05-guest-cart.png)
 
-## 7. Add to cart from listing
-1. Add product to cart from list of products
-2. Add service to cart from list of services
+1. Open cart and complete checkout steps: **Your Address** → **Delivery & Payment** → **Summary**
+2. On Your Address, try to continue with missing or invalid data (e.g. missing email, password not repeated correctly)
+3. Choose a delivery method and a payment method (COD or Stripe)
+4. **COD path:** finish the order without Stripe; confirm order confirmation email
+5. **Stripe path:** finish the order, land on **order detail**, and complete payment with the embedded Stripe Payment Element (not a redirect to Stripe Checkout)
+6. Check email for user account activation and order confirmation
+7. Activate the account, log in, then open the order list and order detail (order list requires authentication)
 
-## 8. Order product & service
-1. Order product & service you have in cart until redirected to Stripe Checkout
-2. Try to order only product & only service until redirected to Stripe Checkout
-3. See your order in list of orders and see detail
+## User role
 
-## 9. Edit user settings & addresses
-1. in Profile:
-    1. change user name, logout & login
-    2. change email, logout & login
-    3. change password, logout & login
-2. change User address
-3. in Delivery addresses:
-    1. try to add new delivery address
-    2. try to edit delivery address
-    3. try to remove delivery address
+### 6. Registration
 
-## 10. Edit category
-1. change category name and descriptions (short + long)
-2. add, change & remove category image
-3. add category parent category
+![](images/contribute/Test-scenarios/06-registration.png)
 
-## 11. Edit page
-1. change page name and descriptions (short + long)
-2. add, change & remove page image
-3. add page parent category & page
-4. edit WYSIWYG part of page, trying formating, table and image
+1. Try to register with missing or invalid data (e.g. missing email, password not repeated correctly)
+2. Try to register with an existing email (e.g. `example@test.tld`)
+3. Register a new user and check email for account activation
+4. Open the activation link (`/user/verify/...`) and confirm the account becomes active
 
-## 12. Edit product
-1. change product name & short description
-2. change product stock amount & price
-3. add, change & remove product image
-4. edit WYSIWYG long description of product, trying formating, table and image
+### 7. Login
 
-## 13. Create category
-1. same as edit category + check created category in listing
+![](images/contribute/Test-scenarios/07-login.png)
 
-## 14. Create page
-1. same as edit page + check created page in listing
+1. Try to login with wrong credentials
+2. Try to login with correct credentials
+3. Use **Forgot your password? / Reset your password**, complete reset via email, and log in with the new password
 
-## 15. Create product
-1. same as edit product + check created page in listing
+### 8. Edit user settings & addresses
+
+![](images/contribute/Test-scenarios/08-user-profile.png)
+
+1. In Profile:
+    1. Change **username**, logout & login
+    2. Change email, logout & login
+    3. Change password, logout & login
+2. Edit **Company Data**
+3. Edit **Invoice Address**
+4. In Delivery addresses:
+    1. Add a new delivery address
+    2. Edit a delivery address
+    3. Remove a delivery address
+
+### 9. Order product and subscription as registered user
+
+![](images/contribute/Test-scenarios/09-user-order-cart.png)
+
+1. Add a normal product to cart, complete Delivery & Payment + Summary
+2. **COD:** finish without Stripe and confirm order in order list/detail
+3. **Stripe:** finish order, pay on order detail with the Stripe Payment Element, confirm paid status
+4. Add a **subscription** product to cart, complete checkout, pay on order detail if required
+5. Confirm the subscription appears under **Subscriptions** (list and detail)
+
+### 10. See list of orders and subscriptions
+
+![](images/contribute/Test-scenarios/10-orders-subscriptions.png)
+
+![](images/contribute/Test-scenarios/10b-subscriptions.png)
+
+1. See list of orders
+2. See detail of order (invoice download if available)
+3. See list of subscriptions
+4. See detail of subscription
+5. On subscription detail, try **Suspend** and **Re-activate** (when available for that subscription)
+
+## Admin role
+
+### 11. Login as admin
+
+![](images/contribute/Test-scenarios/11-admin-home.png)
+
+1. Login as admin
+2. Confirm admin options in the header/admin panel: **Settings**, **New Category**, **New Page**, **New Product**
+
+### 12. Settings
+
+![](images/contribute/Test-scenarios/12-settings.png)
+
+1. View and change Business settings
+2. View and change Order settings
+3. View and change Locals settings
+4. View and change **Navigation Main** settings
+5. View and change Navigation Footer settings
+6. View and change Translates
+
+### 13. Create and edit category
+
+![](images/contribute/Test-scenarios/13-category-edit.png)
+
+1. Create new category
+2. Edit category (name, descriptions, image, parent)
+3. Delete category
+
+### 14. Create and edit page
+
+![](images/contribute/Test-scenarios/14-page-edit.png)
+
+1. Create new page
+2. Edit page (name, descriptions, image, parents, WYSIWYG)
+3. Delete page
+
+### 15. Create and edit product
+
+![](images/contribute/Test-scenarios/15-product-edit.png)
+
+1. Create new product (type `product` and type `subscription`)
+2. Edit product (name, stock, price, image, long description)
+3. Delete product
+
+### 16. Admin impersonation (login as user)
+
+![](images/contribute/Test-scenarios/16-admin-impersonation.png)
+
+1. As admin, open Profile → **Administration**
+2. Login as a non-admin user by email — session should switch (`superadmined`), header shows return-to-admin indicator
+3. Confirm you see that user’s profile/orders, and admin-only mutations fail while impersonating
+4. Try to impersonate another admin — should be rejected
+5. Confirm the impersonated user received the admin-login notification email (when email is configured)
+6. Return to admin via restore — admin session restored
+7. Logout while impersonating — both session cookies (`token` and `admin_token`) cleared
+
+## Developer (technical access)
+
+There is no admin UI to edit `user.restrictions`. A developer (or anyone with database / API tooling access) must set the field directly. Format examples: `"PUT /api/v1/products"` or `"/api/v1/user/impersonate"`. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
+
+### 17. Set route restrictions
+
+![](images/contribute/Test-scenarios/17-route-restrictions.png)
+
+![](images/contribute/Test-scenarios/17b-restricted-admin-products.png)
+
+1. On a test user document, set `restrictions` (e.g. `"PUT /api/v1/products"` or `"/api/v1/user/impersonate"`)
+2. As that user, confirm restricted API calls fail with `RESTRICTION_VIOLATION`
+3. Confirm matching admin nav items are hidden in the SPA (`v-restricted-check`) — e.g. `test-admin-2@test.tld` should be blocked from adding products
+4. Note: deep-linking to a restricted admin page may still open the UI; the API remains the source of truth
+5. Clear `restrictions` and confirm access returns

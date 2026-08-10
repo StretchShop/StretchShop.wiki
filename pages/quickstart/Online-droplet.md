@@ -1,6 +1,6 @@
 [Home](https://github.com/StretchShop/StretchShop/wiki/Home)
 
-This option is not available anymore. I keep it here as a reference and information that it was available in past and may be in future, in there is enough demand for it.
+> **NOTICE:** This option is not available anymore. I keep it here as a reference and information that it was available in past and may be in future, in there is enough demand for it.
 
 This is easy option to run your own shop online. StretchShop has its own 1-click droplet on DigitalOcean. That means, that if you want to have your own "ready to use" e-shop filled with demo data, but don't want to set up all the server things, [get it on DigitalOcean](https://marketplace.digitalocean.com/apps/stretchshop?refcode=25cbdc871fcc&action=deploy) - your own e-shop with hosting for $6 per month (+domain).
 

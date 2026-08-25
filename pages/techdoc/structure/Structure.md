@@ -11,20 +11,23 @@ For a visual overview of how services connect, see **[Architecture](https://gith
 
 ## This repository - development
 
-This repository contains all you need for backend development and production. Here is the structure of this repository (click items with link to learn more about them):
+This repository contains the backend and a compiled frontend. Layout:
 
 * `demo/` — demo data installer (`demo.js`, runs on `postinstall`)
 * `docker/`
   - `mono/` — single-container deployment
-  - `micro/` — one container per service
+  - `micro/` — one container per service (API also runs metrics + openapi)
   - `mixed/` — hybrid service grouping
+* `docs/` — in-repo docs index and OpenAPI metadata ([docs/README.md](https://github.com/StretchShop/StretchShop/blob/master/docs/README.md))
 * `mixins/` — shared code composed into services
 * `data/` — NeDB fallback files for development without MongoDB
-* `test/` — Jest unit tests
-* `Dockerfile` — multistage production image (Node 22 Alpine)
+* `test/` — Jest unit tests (`test/unit/`, coverage from `services/` + `mixins/`)
+* `scripts/` — OpenAPI build/export helpers
+* `Dockerfile` — multistage production image (Node 22 Alpine, non-root user)
+* `CONTRIBUTING.md` — how to develop and send pull requests
 * *node_modules/*
 * `public/`
-  - `app/` — pre-built Vue SPA bundles (source in separate `stretchshop-front-vue` repo)
+  - `app/` — pre-built Vue SPA bundles (source in the private `stretchshop-front-vue` repo; buy access at [https://stretchshop.app/en/products](https://stretchshop.app/en/products))
   - `assets/` — static assets (logos, uploads)
   - `index.html` — SPA entry point
   - `project_dictionary.json` — frontend translation dictionary
@@ -37,6 +40,8 @@ This repository contains all you need for backend development and production. He
   - [settings](https://github.com/StretchShop/StretchShop/wiki/Settings)/ — business, locals, orders JSON
 * [services](https://github.com/StretchShop/StretchShop/wiki/Services)/
   - `<name>/` — per-service folder with `methods/`, `mixins/`, and optionally `models/`, `constants/`
-* `.env` — environment configuration
+  - `openapi/` — Swagger UI service
+  - `metrics.service.js` — health + Prometheus probes
+* `.env` — environment configuration (see `.env.example`)
 
-For frontend development workflow, see [Frontend](https://github.com/StretchShop/StretchShop/wiki/Frontend).
+For frontend development workflow, see [Frontend](https://github.com/StretchShop/StretchShop/wiki/Frontend). For tests and PRs, see [Contributing](https://github.com/StretchShop/StretchShop/wiki/Contributing).

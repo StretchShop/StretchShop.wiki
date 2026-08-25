@@ -47,6 +47,8 @@ The API is the **source of truth**. Even if the frontend shows a link, restricte
 
 ## Frontend (`stretchshop-front-vue`)
 
+This behavior is implemented in the private [stretchshop-front-vue](https://github.com/StretchShop/stretchshop-front-vue) repository. Buy access at [https://stretchshop.app/en/products](https://stretchshop.app/en/products).
+
 ### Route meta
 
 | Meta | Purpose |
@@ -70,9 +72,11 @@ Example restricted admin routes:
 
 Directive `v-restricted-check` hides navigation items when `route.meta.restricted` is present in `user.profile.restrictions` (exact string match).
 
-### Router guard status
+### Router guard
 
-The dedicated restrictions router guard is incomplete (always allows navigation). Deep-links to restricted admin pages may still open in the UI; the **API blocks** mutations. Treat backend denylist as authoritative until the guard is finished.
+`restrictionsGuard` in `stretchshop-front-vue` (`src/router/guards/restrictions.js`) redirects to the homepage when `route.meta.restricted` is present in `user.restrictions` (exact string match). Combined with `v-restricted-check`, restricted admin screens are hidden and deep links bounce home.
+
+The **API denylist** remains the source of truth: even if the UI were stale, matching requests still return `RESTRICTION_VIOLATION`.
 
 ## Assigning restrictions
 

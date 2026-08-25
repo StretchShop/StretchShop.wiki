@@ -37,7 +37,7 @@ Suitable for small shops where operational simplicity matters more than horizont
 
 ## Docker micro (`docker/micro/`)
 
-Each service runs in its own container: `api`, `users`, `products`, `pages`, `categories`, `cart`, `orders`, `subscriptions`. Containers communicate over **NATS**.
+Each service runs in its own container: `api` (also `metrics` + `openapi`), `users`, `products`, `pages`, `categories`, `cart`, `orders`, `subscriptions`. Containers communicate over **NATS**.
 
 Requirements for production microservices:
 
@@ -56,7 +56,7 @@ A hybrid layout grouping related services:
 
 | Container | Services |
 |-----------|----------|
-| `api` | api, users, metrics |
+| `api` | api, users, metrics, openapi |
 | `products` | products, pages, categories |
 | `orders` | cart, orders, subscriptions |
 
@@ -82,7 +82,7 @@ flowchart TD
 
 ## Health monitoring
 
-All deployment modes expose `GET /health` on the API gateway. In micro and mixed modes, health checks verify MongoDB, NATS transporter, and Redis connectivity. See [metrics.service](https://github.com/StretchShop/StretchShop/wiki/metrics.service).
+All deployment modes expose `GET /health` on the API gateway. In micro and mixed modes, health checks verify MongoDB, NATS transporter, and Redis connectivity. Prometheus metrics bind to `METRICS_HOST` (default `127.0.0.1`) port `METRICS_PORT` (default `3030`). See [metrics.service](https://github.com/StretchShop/StretchShop/wiki/metrics.service) and [openapi.service](https://github.com/StretchShop/StretchShop/wiki/openapi.service).
 
 ## Related pages
 

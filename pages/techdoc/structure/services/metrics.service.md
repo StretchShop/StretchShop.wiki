@@ -48,13 +48,19 @@ Any failed check sets `status` to `degraded`. Use this endpoint for load balance
 
 ## Prometheus metrics
 
-In addition to the health action, `moleculer.config.js` enables a Prometheus reporter:
+`moleculer.config.js` can start a Prometheus reporter:
 
 ```
-http://localhost:3030/metrics
+http://127.0.0.1:3030/metrics
 ```
 
-This exposes standard Moleculer process metrics (request counts, latency, etc.).
+| Variable | Default / behavior |
+|----------|-------------------|
+| `METRICS_ENABLED` | `true` force on, `false` force off. If unset: **on** in production, **off** in `development` / `dockerdev` / `test` |
+| `METRICS_HOST` | `127.0.0.1` — do not bind the public interface unless you intend to scrape it |
+| `METRICS_PORT` | `3030` |
+
+This exposes standard Moleculer process metrics (request counts, latency, etc.). Scraping should happen from localhost or a sidecar.
 
 ## Related pages
 

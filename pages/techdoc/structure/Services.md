@@ -32,18 +32,19 @@ services/<name>/
 
 Services following this pattern: **orders**, **cart**, **products**, **categories**, **pages**, **users**, **subscriptions**, **api**.
 
-Simpler services like **metrics** remain a single file.
+Simpler services like **metrics** and **openapi** remain a small folder or a single file.
 
 ## List of services
 
 StretchShop consists of these services (in alphabetical order):
 
-- [API](https://github.com/StretchShop/StretchShop/wiki/api.service) - gateway service for calls from outside.
-- [Cart](https://github.com/StretchShop/StretchShop/wiki/cart.service) - service to handle cart actions.
-- [Categories](https://github.com/StretchShop/StretchShop/wiki/categories.service) - grouping products and pages.
-- [Metrics](https://github.com/StretchShop/StretchShop/wiki/metrics.service) - health checks and Prometheus metrics.
-- [Orders](https://github.com/StretchShop/StretchShop/wiki/orders.service) - business logic for order and its payments.
-- [Pages](https://github.com/StretchShop/StretchShop/wiki/pages.service) - static or dynamic information.
-- [Products](https://github.com/StretchShop/StretchShop/wiki/products.service) - items that can be add to cart and ordered.
-- [Subscriptions](https://github.com/StretchShop/StretchShop/wiki/subscriptions.service) - logic of regular re-ordering and payment.
-- [Users](https://github.com/StretchShop/StretchShop/wiki/users.service) - user management (registration, login).
+- [API](https://github.com/StretchShop/StretchShop/wiki/api.service) — gateway for HTTP calls from outside.
+- [Cart](https://github.com/StretchShop/StretchShop/wiki/cart.service) — cart actions.
+- [Categories](https://github.com/StretchShop/StretchShop/wiki/categories.service) — grouping products and pages.
+- [Metrics](https://github.com/StretchShop/StretchShop/wiki/metrics.service) — health checks and Prometheus metrics.
+- [OpenAPI](https://github.com/StretchShop/StretchShop/wiki/openapi.service) — Swagger UI and OpenAPI JSON (`/openapi/ui`).
+- [Orders](https://github.com/StretchShop/StretchShop/wiki/orders.service) — checkout, invoices, Stripe, guest JWT.
+- [Pages](https://github.com/StretchShop/StretchShop/wiki/pages.service) — CMS pages.
+- [Products](https://github.com/StretchShop/StretchShop/wiki/products.service) — catalog items that can be added to the cart.
+- [Subscriptions](https://github.com/StretchShop/StretchShop/wiki/subscriptions.service) — recurring billing.
+- [Users](https://github.com/StretchShop/StretchShop/wiki/users.service) — registration, login, profile, impersonation.

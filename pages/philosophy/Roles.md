@@ -4,17 +4,17 @@
 
 StretchShop has 4 basic roles — visitor, user, admin, and developer. They differ in access and privileges:
 
-1. **Visitor** - is an unregistered visitor of the webpage and potential customer. He can:
+1. **Visitor** - is an unregistered visitor of the webpage and potential customer. They can:
     * View Pages.
     * View & Filter Lists of Products.
     * View Product Detail.
     * Add Product into Cart. 
     * View Cart Detail.
-2. **User** - a user that registered or a customer that made an order. It's the same as Visitor, plus:
+    * Complete **guest checkout** (email + address) and pay; order access uses cookie `order_no_verif`.
+2. **User** - a user that registered or a customer that made an order. Same as Visitor, plus:
     * Update Profile with Addresses.
-    * Finish Order.
-    * View List of Orders.
-    * Detail of Order.
+    * View List of Orders (authenticated).
+    * Detail of Order (and invoices when available).
 3. **Admin** - manage editable content:
     * Pages - Create and Delete the page and Edit the WYSIWYG part of the Page.
     * Categories - Create, Update, and Delete.
@@ -38,7 +38,7 @@ Stored on the user document as `type` (and optional `subtype` for price levels):
 | `admin` | Full admin privileges |
 | `author` | Used for some upload/author checks |
 
-`superadmined` is **not** a role — it is a temporary session flag while an admin is impersonating another user.
+`superadmined` is **not** a role — it is an impersonation flag while an admin is impersonating another user.
 
 Admins can also set `restrictions[]` on a user to deny specific API paths. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 

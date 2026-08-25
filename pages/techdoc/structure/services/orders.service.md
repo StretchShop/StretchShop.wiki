@@ -49,7 +49,8 @@ services/orders/
 | Order creation | `order-create.methods` | Build order from cart, validate items and user data |
 | Checkout flow | `order-flow.methods` | Post-save actions: forward to external system, clear cart, send email |
 | Pricing | `order-pricing.methods` | Calculate totals, taxes, delivery and payment fees |
-| Payments | `payments.stripe.*` | Stripe PaymentIntent, Checkout, webhooks, subscriptions |
+| Payments | `payments.stripe.*` | Stripe PaymentIntent / Payment Element, webhooks, subscriptions |
+| Guest access | `helpers.methods` `generateJWT` | HttpOnly cookie `order_no_verif` (JWT: order id + email) |
 | Fulfillment | `order-fulfillment.methods` | Order status transitions, expedition |
 | Invoicing | `pdfprint.mixin` | Generate PDF invoices from Handlebars templates |
 | Subscriptions | `subscription.methods` | Convert subscription products in orders to subscription records |
@@ -72,9 +73,11 @@ services/orders/
 Configured in `resources/settings/orders.json`:
 
 - **COD** (`cod`) — cash on delivery, no online payment
-- **Stripe** (`online_stripe`) — card and PayPal via Stripe Checkout
+- **Stripe** (`online_stripe`) — card (and other methods configured in Stripe) via the **Payment Element** on the order detail page (not a full-page redirect to Stripe Checkout)
 
-Stripe actions are listed in `availablePaymentActions` and require `STRIPE_*` environment variables.
+Stripe actions are listed in `availablePaymentActions` and require `STRIPE_*` environment variables. After checkout, guests prove ownership with cookie `order_no_verif` so they can pay without a user session.
+
+Canonical vs written `order.status` values: [README.order-statuses.md](https://github.com/StretchShop/StretchShop/blob/master/services/orders/README.order-statuses.md).
 
 ## Related pages
 

@@ -19,7 +19,7 @@ The browser loads hashed JS and CSS from `/app/`. Vue Router handles client-side
 
 ## Frontend source repository
 
-UI source code lives in a separate repository: `stretchshop-front-vue`. The `project_dictionary.json` file references source paths in that repo and maps translatable phrases to sk/en/de/es translations.
+UI source code lives in a separate **private** repository: [stretchshop-front-vue](https://github.com/StretchShop/stretchshop-front-vue). Buy access at [https://stretchshop.app/en/products](https://stretchshop.app/en/products). The `project_dictionary.json` file references source paths in that repo and maps translatable phrases to sk/en/de/es translations.
 
 This separation means:
 
@@ -34,29 +34,25 @@ The default compiled frontend works out of the box after `npm run dev`. Suitable
 
 ### Option 2: Customize the frontend
 
-1. Clone `stretchshop-front-vue`.
+1. Buy access to the private `stretchshop-front-vue` repository at [https://stretchshop.app/en/products](https://stretchshop.app/en/products), then clone it.
 2. Run the frontend dev server (typically on port 8080 with hot reload).
 3. Point CORS in `.env` to the frontend dev server URL.
 4. When ready, build for production and copy output to `public/app/`.
 
-### Option 3: Commercial frontend
-
-Purchase the ready-to-use frontend source from https://stretchshop.app/en/products for faster customization. See [How to start your e-shop](https://github.com/StretchShop/StretchShop/wiki/How-to-start-your-e-shop).
-
-### Option 4: Build your own
+### Option 3: Build your own
 
 StretchShop exposes a full REST API at `/api/v1`. Build any frontend (React, Angular, mobile app) against the API. See [API](https://github.com/StretchShop/StretchShop/wiki/API) and Swagger documentation.
 
 ## CORS for development
 
-When running frontend and backend on different ports:
+When running frontend and backend on different ports, set an explicit origin outside local defaults:
 
 ```
 NODE_ENV=development
 CORS_ORIGIN=http://localhost:8080
 ```
 
-The API service enables CORS automatically in development mode.
+In `development` / `dockerdev`, CORS is enabled even if `CORS_ORIGIN` is unset (default `http://localhost:8080`, or `http://localhost:3000` for dockerdev). In **test** and **production**, CORS stays off until `CORS_ORIGIN` is a comma-separated allowlist. Production rejects `*`. See [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup).
 
 ## Auth and admin UI
 
@@ -70,7 +66,7 @@ Session uses HttpOnly cookies plus `Authorization: Token …` for API calls (`sr
 | `requiresAdmin` | Allow if `profile.type === "admin"` **or** `superadmined` (impersonation) |
 | `restricted` | Permission key aligned with backend `user.restrictions` |
 
-Nav items can use `v-restricted-check` to hide links when the user’s `restrictions` include `meta.restricted`. The dedicated restrictions router guard is not fully enforced yet — the **API denylist** is authoritative. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
+Nav items can use `v-restricted-check` to hide links when the user’s `restrictions` include `meta.restricted`. The router `restrictionsGuard` sends the browser to the homepage when the current route is listed in `user.restrictions`. The **API denylist** remains authoritative. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 
 ### Admin impersonation UI
 
@@ -88,3 +84,4 @@ Details: [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/A
 - [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions)
 - [api.service](https://github.com/StretchShop/StretchShop/wiki/api.service) — gateway and SPA fallback
 - [How to start your e-shop](https://github.com/StretchShop/StretchShop/wiki/How-to-start-your-e-shop) — frontend customization options
+- [Contributing](https://github.com/StretchShop/StretchShop/wiki/Contributing)

@@ -15,10 +15,10 @@
 ## Orders
 
 - Multi-step checkout (user data, delivery and payment, summary)
-- Cash on delivery and Stripe online payments
+- Cash on delivery and Stripe online payments (Payment Element on order detail; webhook-verified)
 - PDF invoice generation per language
 - Order forwarding to external systems via `SENDING_ORDER_URL`
-- Guest and registered user checkout
+- Guest and registered user checkout (guest order cookie `order_no_verif`)
 
 ## Subscriptions
 
@@ -43,7 +43,9 @@
 ## Infrastructure
 
 - Health check endpoint (`GET /health`)
-- Prometheus metrics (`:3030/metrics`)
+- Prometheus metrics (default `127.0.0.1:3030/metrics`; `METRICS_ENABLED` / `METRICS_HOST`)
+- Live OpenAPI / Swagger UI (`GET /openapi/ui` when enabled)
 - Redis caching for production microservices
 - Docker deployment modes (monolith, micro, mixed)
-- Automated testing with Jest and GitHub Actions CI
+- Automated testing with Jest (60% coverage threshold) and GitHub Actions CI
+- Production secret checks (`JWT_SECRET`, `COOKIES_KEY`; Redis when using a transporter)

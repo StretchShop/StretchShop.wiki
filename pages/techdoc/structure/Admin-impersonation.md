@@ -89,6 +89,8 @@ sequenceDiagram
 
 ## Frontend UI (`stretchshop-front-vue`)
 
+This UI lives in the private [stretchshop-front-vue](https://github.com/StretchShop/stretchshop-front-vue) repository. Buy access at [https://stretchshop.app/en/products](https://stretchshop.app/en/products).
+
 1. **Start:** Profile → **Administration** (`/:lang/user/admin`) → enter non-admin email → **Login as**.
 2. **While impersonating:** header shows an **"A"** badge; menu offers **Return to admin**. The Administration tab stays available via the `superadmined` flag so restore works even though `profile.type` is not `admin`.
 3. **Restore:** header or Administration page → **Return to admin** → `POST /user/impersonate/restore`.

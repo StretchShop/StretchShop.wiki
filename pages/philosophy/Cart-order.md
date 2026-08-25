@@ -2,35 +2,34 @@
 
 # Cart
 
-Cart is tool for visitor that holds items that are about to be bought.
+The cart holds items a visitor is about to buy.
 
 ## Meaning of cart
 
-Idea of cart comes from real life shopping. Aim is to make shopping easy - see the prices, edit items and their amount.
+The idea comes from real-life shopping: see prices, change quantities, add or remove lines.
 
 Listing and searching for items, they can be added or removed from cart:
  - products - physical or digital products to buy.
- - subscriptions - products or services that reorder them regularly.
+ - subscriptions - products or services billed on a cycle.
  - any other product types you define.
 
-Cart is independent. When visitor logs out, or leaves site and returns, cart waits for next 30 days with items as they were left, so the shopping can continue, where left.
+The cart is independent of login. When a visitor logs out or leaves and returns, the cart cookie keeps items for about **30 days**.
 
 # Order
 
-Order is process of buying items in cart. StretchShop order receives your order data and returns you your progress (or status of your order) - what steps you passed and what data were not valid.
+An order is the checkout process for items in the cart. StretchShop stores order data and returns **progress** — which steps passed and which fields were invalid.
 
 ## Steps and options
 
-Number of steps and setup of order options.
+Fewer steps usually means more completed checkouts. StretchShop balances:
+1. showing enough information in one step
+2. keeping each screen readable
 
-### Steps
-More steps of the order the higher is chance the order will not be finished. Therefore it's important to balance: 
-1. displaying as much information in one step as possible 
-2. readability and clarity of informations being displayed.
-
-Right now Stretchshop is able to reduce order process to 3 steps:
-1. **User** - data about user. Those are the most important data to any order - name and address that are needed for invoice and taxes.
-2. **Delivery & Payment** - data about how are good to be delivered and payed. Payment type, payment address and  Second most important data for order, most important for payment and expedition.
-3. **Summary** - display order with all selected options in one screen in the most readable way possible. The most important data from this step is the act of confirmation - user agrees with order as displayed and related terms and conditions.
+The bundled UI uses **3 steps**:
+1. **User** — invoice and tax identity (name, email, addresses). Guests enter this without registering; registered users get profile defaults.
+2. **Delivery & Payment** — how goods ship and how they are paid (COD or Stripe Payment Element after the order exists).
+3. **Summary** — the full order plus confirmation that the customer agrees to the terms.
 
 ![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/order/Order-code-flow/order-flow.png)
+
+See [Order code flow](https://github.com/StretchShop/StretchShop/wiki/Order-code-flow) for the backend sequence, including guest cookie `order_no_verif`.

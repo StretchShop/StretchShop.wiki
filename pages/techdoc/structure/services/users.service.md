@@ -75,3 +75,4 @@ Calls **products**, **categories**, and **pages** services for content that refe
 - [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions)
 - [4 Roles](https://github.com/StretchShop/StretchShop/wiki/Roles) — visitor, user, admin, developer permissions
 - [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup) — `JWT_SECRET`, cookie settings, email SMTP
+- [Contributing](https://github.com/StretchShop/StretchShop/wiki/Contributing)

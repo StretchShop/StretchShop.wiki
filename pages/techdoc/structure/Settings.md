@@ -3,7 +3,7 @@
 
 # Settings
 
-
+Shop configuration is JSON under `resources/settings/`, loaded by `mixins/settings.mixin.js`. Files: `business.json`, `orders.json`, `locals.json`. See also [Business settings](https://github.com/StretchShop/StretchShop/wiki/Business-settings), [Order settings](https://github.com/StretchShop/StretchShop/wiki/Order-settings), and [Locals settings](https://github.com/StretchShop/StretchShop/wiki/Locals-settings).
 
 ## Business
 
@@ -15,7 +15,8 @@ Two options for tax types:
 1. **VAT** - tax included in price.
 2. **IT** - tax not included.
 
-### 2. Discounts
+### Discounts
+
 Values for discounts `priceLevels.discounts` properties are defined as objects in `usertype.usersubtype`.
 
 We keep list of valid user types property in `priceLevels.validTypes.userTypes`. For example by default it is:
@@ -57,8 +58,8 @@ Settings about order delivery and payment methods. See https://github.com/Stretc
 
 ### Delivery methods - types
 
-Delivery methods is an array of objects, that define available delivery methods, their properties and behavior. Definitions in required property `deliveryMethods[].type` say what subtype of products need to be in cart to show this type of delivery method.  Property `deliveryMethods[].type` should have same value as subtype of product (eg. "physical" or "digital").
+Delivery methods is an array of objects that define available delivery methods, their properties and behavior. `deliveryMethods[].type` must match the product subtype in the cart (for example `"physical"` or `"digital"`) for that method to appear.
 
 ### Payment methods - types
 
-Payment methods is an array of objects, that define available delivery methods, their properties and behavior. Definitions in optional property `paymentMethods[].type` say that this type of payment shows if cart contains ONLY those subtypes of product. If not set, it's available for all subtypes of products. Property `paymentMethods[].type` should have same value as subtype of product (eg. "physical" or "digital").
+Payment methods is an array of objects that define available **payment** methods. Optional `paymentMethods[].type` means the method is shown only when the cart contains **only** those product subtypes. If `type` is omitted, the method is available for all subtypes. Values should match product subtypes (`physical`, `digital`, …).

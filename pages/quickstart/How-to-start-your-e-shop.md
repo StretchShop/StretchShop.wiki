@@ -1,6 +1,6 @@
 [Home](https://github.com/StretchShop/StretchShop/wiki/Home)
 
-This guide has ambition to show how to run your e-shop for free. It will show your how to run it in development environment, with demo data.
+This guide shows how to run your e-shop in a **development** environment with demo data. It is not a production hardening checklist — see [Installation](https://github.com/StretchShop/StretchShop/wiki/Installation), [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup), and [Security](https://github.com/StretchShop/StretchShop/wiki/Security) before going live.
 
 You are probably here, because you want to have an e-shop and hope for simple way to run it. But before we get into technical details, try to think about what you need StretchShop for.
 
@@ -31,10 +31,10 @@ To start your e-shop using StretchShop, it takes 4 steps:
 # Preparation
 
 Every e-shop needs to store data like registrations, orders etc. StretchShop uses MongoDB by default. Therefore you should have it running before you try to install it. There are two ways of using Mongo:
-1. installing MongoDB on your system - .
-2. running MongoDB in a container eg. `docker container run -d -p 27017:27017 --name mongo -v ./db:/data/db mongo`
+1. Installing MongoDB on your system (see MongoDB’s install docs for your OS).
+2. Running MongoDB in a container, e.g. `docker container run -d -p 27017:27017 --name mongo -v ./db:/data/db mongo:7`
 
-For development you would also need to have installed LTS or Current version of Node.js with NPM - get them in one package from https://nodejs.org/en/download/ .
+For development you also need **Node.js 22.23+** with npm — https://nodejs.org/en/download/ . StretchShop will not match `package.json` `engines` on older Node.
 
 # Installation
 
@@ -76,7 +76,7 @@ You may also need to setup or customize other files:
 
 ## Front-end customization
 
-StretchShop comes with compiled FrontEnd that should suit for small needs. StretchShop Backend comes with full REST API so you can customize Front-end by creating your own. But if you don't have that much time, you can buy ready-to-use Front-end source code, that can be customized much faster and is available from https://stretchshop.app/en/products .
+StretchShop ships a compiled SPA that covers small shops. UI **source** for that SPA is the private [stretchshop-front-vue](https://github.com/StretchShop/stretchshop-front-vue) repository — buy access at [https://stretchshop.app/en/products](https://stretchshop.app/en/products). The backend also exposes a full REST API (`/api/v1`) if you prefer another client.
 
 # Static files setup
 Whether it's products (images), categories (images), pages (images), users (image) or invoices (PDF), they all have some static files that are uploaded, removed and need to be stored. Recommended way is to keep those file separated from application file structure and served by separated and very fast server (eg. Nginx).
@@ -102,4 +102,4 @@ Without preparation, remaining 3 steps also represent some evolution of how much
 2. Customization means you feel like StretchShop can represent your business.
 3. Static files setup is being solved when decided to use StretchShop you solve details about storing it files on production.
 
-If you find issues in any of these steps, let us know in https://github.com/StretchShop/StretchShop/issues
+If you find issues in any of these steps, let us know in https://github.com/StretchShop/StretchShop/issues . To change the code itself, follow [Contributing](https://github.com/StretchShop/StretchShop/wiki/Contributing).

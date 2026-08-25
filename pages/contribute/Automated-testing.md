@@ -2,30 +2,42 @@
 
 # Automated testing
 
-StretchShop uses Jest for unit tests and GitHub Actions for continuous integration. Automated tests complement the manual [Test scenarios](https://github.com/StretchShop/StretchShop/wiki/Test-scenarios) checklist.
+StretchShop uses **Jest** for unit tests and **GitHub Actions** for CI. Automated tests complement the manual [Test scenarios](https://github.com/StretchShop/StretchShop/wiki/Test-scenarios) checklist.
+
+How to add tests as a contributor: [Contributing](https://github.com/StretchShop/StretchShop/wiki/Contributing).
 
 ## Running tests locally
 
-Prerequisites: Node.js, MongoDB running at `MONGO_URI`.
+Prerequisites: **Node.js 22.23+**, MongoDB reachable at `MONGO_URI` (CI uses `mongodb://127.0.0.1:27017/stretchshop_test`).
 
 ```bash
-npm install
-npm test          # Jest with coverage
-npm run lint      # ESLint on services/
+npm ci --ignore-scripts   # skip demo postinstall (same as CI)
+npm run lint              # ESLint on services/
+npm test                  # Jest with coverage
 ```
+
+`npm test` is `jest --coverage`. Coverage is collected from `services/**/*.js` and `mixins/**/*.js`. The run **fails** if global **statements** or **lines** are under **60%** (`jest.config.js`).
+
+`test/setup/jest.setup.js` sets `NODE_ENV=test` and dummy `JWT_SECRET`, `COOKIES_KEY`, and Stripe keys when they are missing.
+
+Do not commit the `coverage/` directory.
 
 ## Test layout
 
 ```
 test/
 ├── setup/
-│   └── broker.js       # Test Moleculer broker factory
+│   ├── jest.setup.js    # env defaults for every spec
+│   ├── broker.js        # createTestBroker()
+│   └── seed.js
+├── mocks/               # CJS stubs for ESM-only packages (jsdom, slug, cookie)
+├── extensions/          # custom Jest matchers
 └── unit/
     ├── mixins/          # Mixin unit tests
-    └── services/        # Per-service tests (users, metrics, orders, …)
+    └── services/        # Per-service tests (api, users, orders, stripe, …)
 ```
 
-Tests use a lightweight Moleculer broker created by `createTestBroker()` in `test/setup/broker.js`. Service tests import the real service module and call actions directly.
+Tests use a lightweight Moleculer broker from `createTestBroker()` in `test/setup/broker.js`. Service tests import the real service module and call actions directly.
 
 ## Example: metrics health check
 
@@ -43,8 +55,9 @@ GitHub Actions runs on push to `main`/`master` and on pull requests (`.github/wo
 |------|---------|
 | Runtime | Node.js 22 |
 | Database | MongoDB 7 service container |
+| Install | `npm ci --ignore-scripts` |
 | Lint | `npm run lint` |
-| Test | `npm test` |
+| Test | `npm test` (coverage threshold enforced) |
 
 Required environment variables in CI:
 
@@ -59,13 +72,16 @@ STRIPE_WEBHOOK_ENDPOINT_SECRET=whsec_test_dummy
 
 ## Writing new tests
 
-1. Create a spec file in `test/unit/services/` or `test/unit/mixins/`.
-2. Use `createTestBroker()` to spin up a broker with the service under test.
-3. Call actions via `broker.call("service.action", params)`.
-4. Run `npm test` to verify.
+1. Create a spec file in `test/unit/services/` or `test/unit/mixins/` named `*.spec.js`.
+2. Use `createTestBroker()` for Moleculer actions, or require modules and call methods for helpers.
+3. Cover the behavior you changed so the 60% threshold stays green.
+4. Run `npm test` locally before opening a pull request.
+
+Frontend unit tests (Vitest, coverage on components and composables) live in the private [stretchshop-front-vue](https://github.com/StretchShop/stretchshop-front-vue) repository (buy access at [https://stretchshop.app/en/products](https://stretchshop.app/en/products)) and are **not** part of this backend CI job.
 
 ## Related pages
 
-- [How to train our StretchShop](https://github.com/StretchShop/StretchShop/wiki/How-to-train-our-StretchShop) — ways to contribute
-- [Test scenarios](https://github.com/StretchShop/StretchShop/wiki/Test-scenarios) — manual QA checklist
-- [metrics.service](https://github.com/StretchShop/StretchShop/wiki/metrics.service) — health check tested in CI
+- [Contributing](https://github.com/StretchShop/StretchShop/wiki/Contributing)
+- [How to train our StretchShop](https://github.com/StretchShop/StretchShop/wiki/How-to-train-our-StretchShop)
+- [Test scenarios](https://github.com/StretchShop/StretchShop/wiki/Test-scenarios)
+- [metrics.service](https://github.com/StretchShop/StretchShop/wiki/metrics.service)

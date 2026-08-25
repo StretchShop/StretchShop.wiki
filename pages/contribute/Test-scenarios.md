@@ -154,7 +154,17 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 2. Edit product (name, stock, price, image, long description)
 3. Delete product
 
-### 16. Admin impersonation (login as user)
+### 16. Change order status
+
+1. As admin, change the order status to **Shipped**
+2. Confirm the order status is updated
+
+### 17. Change subscription status
+
+1. As admin, change the subscription status to **Suspended**
+2. Confirm the subscription status is updated
+
+### 18. Admin impersonation (login as user)
 
 ![](images/contribute/Test-scenarios/16-admin-impersonation.png)
 
@@ -170,7 +180,7 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 
 There is no admin UI to edit `user.restrictions`. A developer (or anyone with database / API tooling access) must set the field directly. Format examples: `"PUT /api/v1/products"` or `"/api/v1/user/impersonate"`. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 
-### 17. Set route restrictions
+### 19. Set route restrictions
 
 ![](images/contribute/Test-scenarios/17-route-restrictions.png)
 
@@ -179,5 +189,5 @@ There is no admin UI to edit `user.restrictions`. A developer (or anyone with da
 1. On a test user document, set `restrictions` (e.g. `"PUT /api/v1/products"` or `"/api/v1/user/impersonate"`)
 2. As that user, confirm restricted API calls fail with `RESTRICTION_VIOLATION`
 3. Confirm matching admin nav items are hidden in the SPA (`v-restricted-check`) — e.g. `test-admin-2@test.tld` should be blocked from adding products
-4. Note: deep-linking to a restricted admin page may still open the UI; the API remains the source of truth
+4. Note: if the SPA and API get out of date, the **API** still blocks mutations; the router guard is an extra UX layer
 5. Clear `restrictions` and confirm access returns

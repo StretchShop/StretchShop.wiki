@@ -44,3 +44,4 @@ Advantages of this setup for developers:
  - lower costs when starting up, power and scalability when growing.
  - prepared standardized REST API for all features of application.
  - development environment available for localhost development with "service hot replace" on change.
+ - [Contributing](https://github.com/StretchShop/StretchShop/wiki/Contributing) — tests, lint, and pull requests documented in-repo.

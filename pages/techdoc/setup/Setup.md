@@ -10,3 +10,5 @@ How to set up your Stretchshop with your own environment settings, business info
 1. [Locals settings](https://github.com/StretchShop/StretchShop/wiki/Locals-settings)
 1. [Internationalization](https://github.com/StretchShop/StretchShop/wiki/Internationalization)
 1. [Navigation](https://github.com/StretchShop/StretchShop/wiki/Navigation)
+
+Production shops must set real `JWT_SECRET` and `COOKIES_KEY` — see [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup) and [Security](https://github.com/StretchShop/StretchShop/wiki/Security).

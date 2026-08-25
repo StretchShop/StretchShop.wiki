@@ -21,7 +21,7 @@ If the user is logged in, pre-fill data from their profile (`ctx.meta.user`).
 
 ### A2. Guest user
 
-Guest checkout collects email and address manually. Optionally create an account after order.
+Guest checkout collects email and address. The orders service issues cookie `order_no_verif` so the guest can finish payment and open the order they created. Optionally create an account after the order.
 
 ## 3. Delivery and payment selection
 
@@ -46,14 +46,15 @@ Backend creates the order record (`orders.createEmptyOrder`), copies cart items,
 
 ### Stripe (online payment)
 
-1. Backend requests Stripe Checkout or PaymentIntent URL via `payments.stripe.*` mixins.
-2. Frontend redirects user to Stripe.
-3. User completes payment on Stripe.
-4. Stripe webhook (`/apis/v1/order/payment/webhook-raw`) notifies the backend.
-5. Order status updated to paid; invoice PDF generated.
-6. User redirected back to order detail page.
+The bundled SPA uses an **embedded Stripe Payment Element** on the **order detail** page (not a redirect to hosted Stripe Checkout).
 
-For subscription products in the cart, the flow may require multiple payment approvals — see [subscriptions.service](https://github.com/StretchShop/StretchShop/wiki/subscriptions.service).
+1. Backend creates a PaymentIntent (`payments.stripe.*` mixins).
+2. Frontend mounts the Payment Element; the customer pays in place.
+3. Stripe webhook (`POST /apis/v1/order/payment/webhook-raw/{supplier}`) notifies the backend. The signature is verified with `STRIPE_WEBHOOK_ENDPOINT_SECRET`.
+4. Order status updated to paid; invoice PDF generated.
+5. Guest shoppers keep access via HttpOnly cookie `order_no_verif` (JWT with order id + email) until they register or the cookie expires.
+
+For subscription products in the cart, additional PaymentIntents / SetupIntents may run on the same order-detail page — see [subscriptions.service](https://github.com/StretchShop/StretchShop/wiki/subscriptions.service).
 
 ## 7. Post-order actions
 

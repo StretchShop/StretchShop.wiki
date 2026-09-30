@@ -25,8 +25,9 @@ https://app.swaggerhub.com/apis/marcelzubrik/StretchShop_API/1.0.0-oas3
 
 | Mechanism | Cookie / header | Role |
 |-----------|-----------------|------|
-| Logged-in user | HttpOnly signed cookie `token` (JWT) | Session. Also `Authorization: Token …` from the SPA |
-| CSRF | Session cookie + `x-xsrf-token` header | Required on `authType: "csrfCheck"` actions (login, register, existence checks, …) |
+| Logged-in user | HttpOnly signed cookie `token` (JWT) | Session. Default **8 hours**; `remember: true` → **60 days**. Claim `tv` must match `security.tokenVersion`. Also `Authorization: Token …` from the SPA |
+| CSRF | HttpOnly `session` cookie + readable `csrf` cookie sent as `x-xsrf-token` | Required on `authType: "csrfCheck"` actions (login, register, existence checks, …). Scripts cannot read `session` |
+| Cart | HttpOnly signed cookie `cart` | Random 32-byte id. Not derived from IP or time |
 | Admin impersonation | `token` (target user, 1h) + `admin_token` (saved admin JWT) | [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation) |
 | Guest checkout | HttpOnly cookie `order_no_verif` (JWT with order id + email) | Lets a guest pay or view the order they just created, without a user `token` |
 
@@ -36,10 +37,14 @@ Per-user path denylists run after JWT resolve: [Route restrictions](https://gith
 
 | Method / path | Action | Notes |
 |---------------|--------|-------|
-| `POST /api/v1/users/login` | `users.login` | CSRF check |
+| `POST /api/v1/users/login` | `users.login` | CSRF check. Customers get a session. Admins get `{ mfaRequired: true, challengeId }` and an email code — no session yet |
+| `POST /api/v1/users/login/mfa` | `users.loginMfa` | Body `{ challengeId, code }`. Issues the admin session after the 6-digit code |
+| `POST /api/v1/users/login/mfa/resend` | `users.loginMfaResend` | New code for the same challenge (60s cooldown, 5 sends, 10-minute expiry) |
+| `POST /api/v1/user/reset` | `users.resetPassword` | Emails a reset link. Does not deactivate the account or change the password. Always `{ success: true }` |
 | `POST /api/v1/user/impersonate` | `users.loginAs` | Admin only |
 | `POST /api/v1/user/impersonate/restore` | `users.restoreAdmin` | Restore admin after impersonation |
 | `GET /api/v1/user` / `me` | current user | May include `superadmined`, `restrictions` |
+| `PUT /api/v1/user` | `users.updateUser` | Own profile, or another user if the caller is admin. Ignores `restrictions`, `security`, and `data.contentDependencies`. Admin email changes need `currentPassword` |
 
 ## Other notable routes
 
@@ -48,6 +53,8 @@ Per-user path denylists run after JWT resolve: [Route restrictions](https://gith
 | `GET /health` | `metrics.health` — no auth; load-balancer probe |
 | `POST /apis/v1/order/payment/webhook-raw/{supplier}` | Stripe webhook; **`apis`** (not `api`); raw body; signature verified |
 | `GET /api/v1/coredata` | Languages, currencies, navigation, translations for the SPA |
+| `POST /api/v1/order/progress` | Checkout step. Client sends addresses and method codes; prices and totals are calculated on the server |
+| `POST /api/v1/order/invoice/download/:userId.:invoiceId` | Invoice PDF for the logged-in owner or an admin. Files are not under the public static URL |
 
 ## CORS
 

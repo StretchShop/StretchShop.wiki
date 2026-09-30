@@ -55,6 +55,8 @@ ASSETS_PATH=/var/www/html/stretchshop/static
 ASSETS_URL=http://yoursite:3000/static/
 PATH_RESOURCES=../resources
 PATH_PUBLIC=./public
+# Invoice PDFs live outside the public static folder (download requires login):
+# PATH_INVOICES=./data/invoices
 PATH_DICTIONARY=./public/project_dictionary.json
 
 SITE_URL=http://localhost:8080
@@ -64,15 +66,25 @@ SITE_IMG_LOGO=logo.svg
 SITE_IMG_EMAIL_HEADER=logo-words-horizontal.svg
 ```
 
+`PATH_INVOICES` defaults to `resources/invoices` under `PATH_RESOURCES`. Those PDFs are not published through `ASSETS_URL`. See [Assets](https://github.com/StretchShop/StretchShop/wiki/Assets).
+
 ## Cookies, proxy, CORS, HTTPS
 
 ```
 COOKIES_SECURE=false
 COOKIES_SAME_SITE=lax
-# Set true only behind a trusted reverse proxy that sets X-Forwarded-For / X-Real-IP:
+# Set true only behind a trusted reverse proxy that sets X-Real-IP (preferred) or X-Forwarded-For.
+# The API uses X-Real-IP, otherwise the last X-Forwarded-For hop — never the spoofable first hop.
 # TRUST_PROXY=true
+# Auth rate limits (production defaults: login 5 failed / 15min per email+IP; register 3 / hour per IP).
+# Outside production, limits are relaxed unless RATE_LIMIT_STRICT=true.
+# RATE_LIMIT_STRICT=true
+# RATE_LIMIT_LOGIN_LIMIT=5
+# RATE_LIMIT_LOGIN_WINDOW_MS=900000
 # Comma-separated allowlist for credentialed CORS (required outside development/dockerdev):
 # CORS_ORIGIN=https://shop.example.com
+# Cross-Origin-Embedder-Policy is off unless every embed (Stripe, reCAPTCHA) sends CORP:
+# COEP_REQUIRE_CORP=true
 HTTPS_KEY=/etc/letsencrypt/live/yoursite.tld/privkey.pem
 HTTPS_CERT=/etc/letsencrypt/live/yoursite.tld/cert.pem
 ```
@@ -80,8 +92,13 @@ HTTPS_CERT=/etc/letsencrypt/live/yoursite.tld/cert.pem
 | Variable | Behavior |
 |----------|----------|
 | `COOKIES_SECURE` | Must be the string `true` to mark cookies Secure and send HSTS |
-| `TRUST_PROXY` | Must be `true` to trust `X-Forwarded-For` / `X-Real-IP` |
+| `COOKIES_SAME_SITE` | Cookie `SameSite`. Example file uses `lax`. Set `None` only when the frontend and API are cross-site |
+| `TRUST_PROXY` | Must be `true` to trust proxy client-IP headers. Prefers `X-Real-IP`, otherwise the **last** `X-Forwarded-For` hop |
 | `CORS_ORIGIN` | Comma-separated origins. In `development` / `dockerdev`, CORS is on with a localhost default if unset. Elsewhere CORS is **off** unless this is set. `*` is rejected in production |
+| `RATE_LIMIT_<ACTION>_LIMIT` / `RATE_LIMIT_<ACTION>_WINDOW_MS` | Override an in-process auth limit. Action names become env suffixes (`login` → `LOGIN`, `loginMfa` → `LOGIN_MFA`, `resetPassword` → `RESET_PASSWORD`) |
+| `RATE_LIMIT_STRICT` | `true` keeps production-sized limits outside production (local and CI otherwise use higher floors) |
+| `COEP_REQUIRE_CORP` | `true` sends `Cross-Origin-Embedder-Policy: require-corp`. Leave unset until Stripe and reCAPTCHA embeds are compatible |
+| `MFA_DEBUG_RETURN_CODE` | `1` outside production adds `debugCode` to the admin email-code response. Ignored when `NODE_ENV=production` |
 
 ## Email
 
@@ -94,6 +111,8 @@ EMAIL_SMTP_SECURE=false
 EMAIL_SMTP_AUTH_USER=support@example.tld
 EMAIL_SMTP_AUTH_PASS=yourPASS4smptACCOUNT
 EMAIL_SMTP_CIPHERS=SSLv3
+# Local and CI only. Ignored in production. Lets tests finish the admin email step:
+# MFA_DEBUG_RETURN_CODE=1
 ```
 
 ## Order forwarding

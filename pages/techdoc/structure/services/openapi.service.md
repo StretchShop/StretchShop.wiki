@@ -35,6 +35,8 @@ See `isOpenApiEnabled()` in `mixins/openapi.enabled.js`:
 
 Auth schemes in the spec: `CookieAuth` (JWT `token` cookie) and `CsrfHeader` (`x-xsrf-token`).
 
+`GET /openapi/ui` loads only `/openapi/openapi.json`. A `url` query that points anywhere else (another host, `javascript:`, HTML) is rejected. The HTML response uses a per-response Content-Security-Policy nonce for its scripts.
+
 ## Docker
 
 In **micro** and **mixed** compose files the API container must list `openapi` in `SERVICES` (for example `api,metrics,openapi`). Env flags alone are not enough — without the service the gateway returns `503 ServiceUnavailableError`.

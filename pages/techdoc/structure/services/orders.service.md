@@ -46,13 +46,15 @@ services/orders/
 
 | Area | Module | Description |
 |------|--------|-------------|
-| Order creation | `order-create.methods` | Build order from cart, validate items and user data |
+| Order creation | `order-create.methods` | Build order from cart, validate items and user data. Client `orderParams` may set addresses, language, country, method codes, and a customer note — not prices, line items, or status (`mixins/order-params.security.js`) |
+| Checkout draft | `mixins/order-work.mixin` | Per-request order draft and errors, so concurrent checkouts do not share customer data |
 | Checkout flow | `order-flow.methods` | Post-save actions: forward to external system, clear cart, send email |
-| Pricing | `order-pricing.methods` | Calculate totals, taxes, delivery and payment fees |
+| Pricing | `order-pricing.methods` | Totals, taxes, delivery and payment fees from the catalog and `orders.json` |
 | Payments | `payments.stripe.*` | Stripe PaymentIntent / Payment Element, webhooks, subscriptions |
 | Guest access | `helpers.methods` `generateJWT` | HttpOnly cookie `order_no_verif` (JWT: order id + email) |
 | Fulfillment | `order-fulfillment.methods` | Order status transitions, expedition |
-| Invoicing | `pdfprint.mixin` | Generate PDF invoices from Handlebars templates |
+| Invoicing | `pdfprint.mixin` | PDF invoices from Handlebars templates, stored under `PATH_INVOICES` (default `resources/invoices`), not in the public static folder |
+| Invoice download | `invoiceDownload` | `POST /api/v1/order/invoice/download/:userId.:invoiceId` — logged-in owner or admin |
 | Subscriptions | `subscription.methods` | Convert subscription products in orders to subscription records |
 
 ## Key dependencies

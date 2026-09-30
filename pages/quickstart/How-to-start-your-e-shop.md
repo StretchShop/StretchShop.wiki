@@ -79,7 +79,7 @@ You may also need to setup or customize other files:
 StretchShop ships a compiled SPA that covers small shops. UI **source** for that SPA is the private [stretchshop-front-vue](https://github.com/StretchShop/stretchshop-front-vue) repository — buy access at [https://stretchshop.app/en/products](https://stretchshop.app/en/products). The backend also exposes a full REST API (`/api/v1`) if you prefer another client.
 
 # Static files setup
-Whether it's products (images), categories (images), pages (images), users (image) or invoices (PDF), they all have some static files that are uploaded, removed and need to be stored. Recommended way is to keep those file separated from application file structure and served by separated and very fast server (eg. Nginx).
+Product, category, page, and user images are uploaded files that need storage. Keep them outside the application tree and serve them with a fast web server (for example Nginx). Invoice PDFs are different: they are written under `PATH_INVOICES` and downloaded only by the logged-in owner or an admin, not from the public static URL.
 
 In `./.env` file you can find two assets settings - I will use them to explain it more:
 ```

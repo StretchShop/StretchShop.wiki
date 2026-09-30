@@ -29,7 +29,7 @@ Settings strongly affect how the application works and are bound to `.env` varia
 | `routes` | Route definitions including `/api/v1`, `/health`, webhooks |
 | `assets` | Static file serving from `public/` |
 
-API route groups use `mappingPolicy: "restrict"` — only explicitly aliased paths are callable. Responses include baseline security headers (`X-Frame-Options: DENY`, `nosniff`, CSP `frame-ancestors 'none'`, …). HSTS is sent when `COOKIES_SECURE=true`.
+API route groups use `mappingPolicy: "restrict"` — only explicitly aliased paths are callable. Responses include baseline security headers from `mixins/security.headers.js`: `nosniff`, `X-Frame-Options: DENY`, a Content-Security-Policy for the shop, Stripe, and Google reCAPTCHA / gtag, `Cross-Origin-Opener-Policy: same-origin`, and `Cross-Origin-Resource-Policy: same-origin`. `Cross-Origin-Embedder-Policy` is sent only when `COEP_REQUIRE_CORP=true`. HSTS is sent when `COOKIES_SECURE=true`.
 
 ## Special routes
 
@@ -46,7 +46,7 @@ API route groups use `mappingPolicy: "restrict"` — only explicitly aliased pat
 ## Authentication pipeline
 
 1. Resolve JWT from cookie `token` (or Authorization header).
-2. For `csrfCheck` / `csrfOnly` actions, validate the CSRF session cookie against header `x-xsrf-token`.
+2. For `csrfCheck` / `csrfOnly` actions, validate the CSRF proof. The `session` cookie is HttpOnly; the readable `csrf` cookie is what the client sends as `x-xsrf-token`.
 3. Load user fields including `restrictions`, and propagate impersonation claims (`actAs`, `adminId`, `superadmined`) onto `ctx.meta`.
 4. Enforce per-user path denylist — matching `restrictions` → `RESTRICTION_VIOLATION`. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 5. Action-level `auth: "required"` rejects missing users.
@@ -63,7 +63,7 @@ JWT-based authentication with HTTPS and signed cookies (`COOKIES_KEY`). Applies 
 
 ### processUpload
 
-Global file upload handler. Saves files to the assets directory organized by service and entity type. Valid user types for uploads typically include `user`, `author`, and `admin`.
+Global file upload handler. Saves files to the assets directory organized by service and entity type. Valid user types for uploads typically include `user`, `author`, and `admin`. A request with no file returns 400 and does not stop the process. Upload names are limited to a safe basename and an allowlisted extension. Page attachment paths cannot leave the attachments directory.
 
 ### afterCallAction
 

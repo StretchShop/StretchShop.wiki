@@ -18,7 +18,7 @@ services/cart/
     └── cart.actions.admin.mixin.js
 ```
 
-Cart is created for every user and visitor. It is stored with a separate cookie and automatically removed if unused for 1 month.
+Cart is created for every user and visitor. The `cart` cookie is a random 32-byte hex id (signed, HttpOnly), not derived from IP address or time. A cart that already belongs to a user is returned only to that user; anyone else receives a new empty cart. Unused carts are removed after 1 month.
 
 ## Key actions
 

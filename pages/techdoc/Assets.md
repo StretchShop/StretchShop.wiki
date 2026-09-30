@@ -52,7 +52,7 @@ Create a symlink from `./public/assets/data` to `/var/static`. Nginx serves `htt
 | Product images | `ASSETS_PATH/products/` |
 | User profile images | `ASSETS_PATH/users/` |
 | Page uploads | `ASSETS_PATH/pages/` |
-| Generated invoices | Stored with order records, served on demand |
+| Generated invoices | `PATH_INVOICES` (default `resources/invoices`), outside the public static tree. Download requires login: owner or admin |
 
 ## Docker volumes
 

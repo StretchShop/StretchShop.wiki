@@ -24,7 +24,7 @@ A DigitalOcean 1-click droplet existed in the past; it is **not available** now.
 8. [Scalability](https://github.com/StretchShop/StretchShop/wiki/Scalability) — monolith vs micro vs mixed Docker.
 9. [Assets](https://github.com/StretchShop/StretchShop/wiki/Assets) — images and uploads.
 10. [Features](https://github.com/StretchShop/StretchShop/wiki/Features) — product, order, and infrastructure overview.
-11. [Security](https://github.com/StretchShop/StretchShop/wiki/Security) — roles, cookies, CSRF, secrets, payments.
+11. [Security](https://github.com/StretchShop/StretchShop/wiki/Security) — roles, admin email code, cookies, CSRF, sessions, secrets, payments.
 
 ### Philosophy behind code *(passion for asking "why?")*
 1. [Why Stretchshop?](https://github.com/StretchShop/StretchShop/wiki/Why-Stretchshop) — why should you choose Stretchshop?
@@ -37,3 +37,7 @@ A DigitalOcean 1-click droplet existed in the past; it is **not available** now.
 3. [Automated testing](https://github.com/StretchShop/StretchShop/wiki/Automated-testing) — Jest, coverage threshold, GitHub Actions.
 4. [Test scenarios](https://github.com/StretchShop/StretchShop/wiki/Test-scenarios) — manual QA checklist.
 5. [ToDo lists](https://github.com/StretchShop/StretchShop/wiki/ToDo-lists) — how work is tracked (GitHub issues).
+
+## Review
+
+Last review date: 30 September 2026 for version 0.7.10.

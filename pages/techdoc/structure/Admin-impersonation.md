@@ -36,8 +36,11 @@ Both require authentication (`auth: "required"`). Rate limits (IP-keyed, in-memo
 HttpOnly signed cookie `token` contains:
 
 ```js
-{ id, username, exp }  // ~60 days
+{ id, username, exp, tv }  // tv = security.tokenVersion
+// default 8 hours; remember: true → 60 days
 ```
+
+Admin accounts reach this cookie only after the email code (`users.loginMfa`). Logout and a password change increment `tv`, so a token copied elsewhere stops working.
 
 ### During impersonation
 
@@ -45,7 +48,7 @@ HttpOnly signed cookie `token` contains:
 2. A new short-lived `token` cookie is issued for the target user:
 
 ```js
-{ id: targetUserId, username, exp, actAs: true, adminId: adminUserId }
+{ id: targetUserId, username, exp, tv, actAs: true, adminId: adminUserId }
 // expiresInHours: 1
 ```
 

@@ -60,7 +60,7 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 
 ![](images/contribute/Test-scenarios/06-registration.png)
 
-1. Try to register with missing or invalid data (e.g. missing email, password not repeated correctly)
+1. Try to register with missing or invalid data (e.g. missing email, password not repeated correctly, password shorter than 8 characters, or a common password such as `password`)
 2. Try to register with an existing email (e.g. `example@test.tld`)
 3. Register a new user and check email for account activation
 4. Open the activation link (`/user/verify/...`) and confirm the account becomes active
@@ -70,8 +70,8 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 ![](images/contribute/Test-scenarios/07-login.png)
 
 1. Try to login with wrong credentials
-2. Try to login with correct credentials
-3. Use **Forgot your password? / Reset your password**, complete reset via email, and log in with the new password
+2. Try to login with correct credentials (a customer session starts immediately)
+3. Use **Forgot your password? / Reset your password**. Requesting the email must **not** block login with the current password. Complete reset via email, and log in with the new password. A session from before the password change should no longer work
 
 ### 8. Edit user settings & addresses
 
@@ -80,7 +80,7 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 1. In Profile:
     1. Change **username**, logout & login
     2. Change email, logout & login
-    3. Change password, logout & login
+    3. Change password (8–72 characters), logout & login. An older session in another browser should be rejected
 2. Edit **Company Data**
 3. Edit **Invoice Address**
 4. In Delivery addresses:
@@ -116,8 +116,10 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 
 ![](images/contribute/Test-scenarios/11-admin-home.png)
 
-1. Login as admin
-2. Confirm admin options in the header/admin panel: **Settings**, **New Category**, **New Page**, **New Product**
+1. Login as admin with email and password. The session must **not** start yet: an email with a 6-digit code arrives
+2. Enter the code (or resend it) and confirm the admin session starts
+3. Confirm admin options in the header/admin panel: **Settings**, **New Category**, **New Page**, **New Product**
+4. A wrong or expired code must not issue a session
 
 ### 12. Settings
 
@@ -178,7 +180,7 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 
 ## Developer (technical access)
 
-There is no admin UI to edit `user.restrictions`. A developer (or anyone with database / API tooling access) must set the field directly. Format examples: `"PUT /api/v1/products"` or `"/api/v1/user/impersonate"`. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
+There is no admin UI to edit `user.restrictions`, and `PUT /api/v1/user` ignores the field (including `{ "restrictions": [] }`). A developer must set it on the user document in the database. Format examples: `"PUT /api/v1/products"` or `"/api/v1/user/impersonate"`. The same restriction also blocks an uppercase path such as `PUT /api/v1/PRODUCTS`. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 
 ### 19. Set route restrictions
 

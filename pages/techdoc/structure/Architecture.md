@@ -129,6 +129,8 @@ Mixins are composed into services — they are not separate Moleculer nodes.
 | `file.helpers.mixin` | api, products | File upload helpers |
 | `subproject.helper` | api | Subproject path resolution |
 | `openapi.enabled` | openapi, api | Whether Swagger UI is on |
+| `security.headers` | api | Baseline CSP, COOP, and CORP |
+| `order-work.mixin` | orders | Per-request checkout draft |
 
 Stripe payment mixins live under `services/orders/mixins/` (`payments.stripe.*`, `payments.webhook.mixin`).
 
@@ -139,7 +141,7 @@ Mounted at `/api/v1` by the api service (authentication enabled on that route gr
 | Area | Example routes |
 |------|----------------|
 | Health | `GET /health` → `metrics.health` |
-| Auth / users | `/users/login`, `/user`, `/user/impersonate`, `/user/impersonate/restore` |
+| Auth / users | `/users/login`, `/users/login/mfa`, `/users/login/mfa/resend`, `/user`, `/user/impersonate`, `/user/impersonate/restore` |
 | Commerce | `/cart`, `/products`, `/category`, `/order`, `/subscription` |
 | Content and admin | `/pages`, `/users`, `/user`, `/find`, `/settings`, `/coredata` |
 | Payments | `/order/payment/:supplier/:action`; Stripe raw webhook under `/apis/v1/order/payment/webhook-raw` |

@@ -29,7 +29,7 @@ User selects delivery method and payment method from options defined in `resourc
 
 ## 4. Order summary
 
-Display calculated totals including goods, delivery fee, payment fee, and tax.
+Display totals for goods, delivery, payment, and tax. Those amounts are calculated on the server from the catalog and shop settings. A price sent by the browser is not used.
 
 ## 5. Order creation
 
@@ -63,7 +63,7 @@ After successful save:
 1. **Forward order** — if `SENDING_ORDER_URL` is configured, POST order data to external system.
 2. **Clear cart** — remove ordered items from session cart.
 3. **Send email** — order confirmation to customer.
-4. **Generate invoice** — PDF from `resources/pdftemplates/invoice-{lang}.html`.
+4. **Generate invoice** — PDF from `resources/pdftemplates/invoice-{lang}.html`, written under `PATH_INVOICES`. The customer or an admin downloads it through `POST /api/v1/order/invoice/download/:userId.:invoiceId`. The file is not published under the static assets URL.
 
 ## 8. Subscription conversion
 

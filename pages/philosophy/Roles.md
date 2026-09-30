@@ -21,12 +21,13 @@ StretchShop has 4 basic roles — visitor, user, admin, and developer. They diff
     * Product - Create, Update, and Delete.
     * Orders - Cancel, Change, or Assign Unpaid Order to Customer (https://github.com/StretchShop/StretchShop/issues/9).
     * **Impersonate** non-admin users (login as) and restore their own session — see [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation).
-    * Assign **route restrictions** on users — see [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
+    * Sign in with email, password, **and** a one-time code sent to that email.
 4. **Developer** - do more technical actions, not suitable for admin:
     * Use API for Pages (Insert, Update, or Delete).
     * Use API for Categories (Insert, Update, or Delete).
     * Use API for Products (Insert, Update, or Delete).
     * Do other changes to data according to access to files and database.
+    * Set **route restrictions** on a user document — the profile API does not accept `restrictions`. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 
 ## User types in the data model
 
@@ -40,7 +41,7 @@ Stored on the user document as `type` (and optional `subtype` for price levels):
 
 `superadmined` is **not** a role — it is an impersonation flag while an admin is impersonating another user.
 
-Admins can also set `restrictions[]` on a user to deny specific API paths. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
+`restrictions[]` on a user denies specific API paths. It is a database field, not something the profile API can change. See [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions).
 
 # KISS *(Keep It Stupid Simple)*
 

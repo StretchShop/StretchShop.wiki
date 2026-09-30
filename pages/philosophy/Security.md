@@ -14,35 +14,72 @@ Access follows the same idea as [Roles](https://github.com/StretchShop/StretchSh
 
 1. **Visitor** — browse products, fill a cart, start checkout. No account required until it is useful. Guests can complete checkout; payment access uses a short-lived order cookie, not a user session.
 2. **User** — signed-in customer. Can manage their own profile, cart, and orders.
-3. **Admin** — manage catalog, content, and orders. Can also [impersonate](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation) a non-admin user to help them, then restore their own session.
+3. **Admin** — manage catalog, content, and orders. Sign-in needs a password and an email code. Can also [impersonate](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation) a non-admin user to help them, then restore their own session.
 4. **Developer** — full technical access to code, files, and database outside the shop UI.
 
-Inside the app, privilege is mostly a simple user `type` (`user`, `admin`, …). Admins can also attach [route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions) to block specific API paths for a given user.
+Inside the app, privilege is mostly a simple user `type` (`user`, `admin`, …). A user document can also carry [route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions) that block specific API paths. The profile API ignores `restrictions` for every caller, including admins, so that list is set on the document in the database. Matching is case-insensitive and uses path segments, so a different letter case in the URL does not skip the denylist.
 
 ## Login and cookies
 
 Login uses email and password. Passwords are hashed (bcrypt) before saving.
 
-After a successful login, StretchShop sets a signed **token cookie** (JWT). That cookie is HttpOnly, so ordinary page scripts cannot read it. The API uses it to know who is calling. `COOKIES_SECURE=true` marks cookies Secure and enables HSTS.
+**Customers** receive a session after the password is accepted.
 
-A separate **session cookie** plus header `x-xsrf-token` protect against CSRF: change requests on `csrfCheck` actions must carry matching proof of intent, not only the login cookie.
+**Administrators** do not. After a correct password the API returns `{ mfaRequired: true, challengeId }` and emails a 6-digit code (template `auth/mfacode`). The session is issued only by `POST /api/v1/users/login/mfa`. The code lasts 10 minutes, allows 5 wrong attempts, and can be resent after 60 seconds (at most 5 sends) with `POST /api/v1/users/login/mfa/resend`. If the mail send fails, the challenge is removed. Outside production, `MFA_DEBUG_RETURN_CODE=1` adds `debugCode` to that JSON for automated tests. Production ignores the flag.
 
-Logout clears the auth cookies. Guest carts use their own cart cookie. Guest **orders** use `order_no_verif` (JWT with order id and email) so a shopper can pay without registering.
+Changing an administrator’s sign-in email requires `currentPassword` and notifies both the old and the new address.
+
+### Passwords
+
+Registration and password changes require 8 to 72 characters (72 bytes). A short denylist rejects common values such as `password`. StretchShop does not require mixed character types.
+
+Requesting a password reset emails a link and leaves the current password and the activated account unchanged. The API answers `{ success: true }` whether or not that email exists. Login keeps working until the owner uses the link.
+
+### Sessions
+
+The `token` cookie is a signed HttpOnly JWT.
+
+| Claim | Meaning |
+|-------|---------|
+| `id`, `username`, `exp` | Who the token is for, and when it expires |
+| `tv` | `security.tokenVersion` stored on the user |
+
+Default lifetime is **8 hours**. `remember: true` on login — kept through the admin email step — extends it to **60 days**. Impersonation tokens stay at 1 hour.
+
+Logout and a password change increment `tokenVersion`. Tokens issued before that fail, including a copy kept in another browser. Logout also clears `token` and `admin_token`.
+
+### CSRF cookies
+
+The **session** cookie is HttpOnly. A separate **csrf** cookie (not HttpOnly) holds the value the SPA sends as `x-xsrf-token`. Change requests on `csrfCheck` actions must carry that proof. Page scripts cannot read the session JWT.
+
+`COOKIES_SECURE=true` marks cookies Secure and enables HSTS. `.env.example` sets `COOKIES_SAME_SITE=lax`. Use `None` only when the shop frontend and the API are on different sites.
+
+Guest carts use their own random cart cookie. Guest **orders** use `order_no_verif` (JWT with order id and email) so a shopper can pay without registering.
 
 ## Guarding the API
 
 The public API only exposes routes that are declared (`mappingPolicy: "restrict"`). Typical protections include:
 
 - **CORS** — in production, credentialed cross-origin access is allowed only with an explicit `CORS_ORIGIN` allowlist (`*` is rejected).
-- **Security headers** — `X-Frame-Options: DENY`, `nosniff`, CSP `frame-ancestors 'none'`, and related headers on API responses.
-- **TRUST_PROXY** — off unless you set `TRUST_PROXY=true` behind a reverse proxy you control.
-- **Input checks** — actions validate parameters; MongoDB queries and uploaded files are sanitized.
+- **Security headers** — `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, and a Content-Security-Policy that allows the shop plus Stripe and Google reCAPTCHA / gtag. OpenAPI UI uses a stricter nonce policy and loads only `/openapi/openapi.json`. `Cross-Origin-Embedder-Policy: require-corp` stays off unless `COEP_REQUIRE_CORP=true`, because it breaks Stripe and reCAPTCHA until every embed sends CORP.
+- **TRUST_PROXY** — off unless you set `TRUST_PROXY=true` behind a reverse proxy you control. The client address is then `X-Real-IP`, or the last `X-Forwarded-For` hop. The first forwarded hop is not used.
+- **Input checks** — registration accepts only declared fields (a client-supplied `_id` is dropped). Mongo filters are built from allowlisted fields and operators; `$where` is rejected. Page placeholders `{{{…}}}` may call only `getProductsById`. An upload with no file returns 400. File names and page slugs must be a single path segment inside the intended directory.
 - **HTML cleaning** — content that may contain markup is cleaned (DOMPurify) so scripts cannot be injected.
-- **Rate limits** — sensitive actions like register, login, password reset, and impersonation are limited in-process. For production traffic, edge limits (for example nginx) are still recommended.
+- **Rate limits** — in-process sliding windows. Production defaults: login **5 failed attempts / 15 minutes** per email and IP (a successful customer login clears that bucket; an admin password success clears it only after the email code); register **3 / hour** per IP; password reset **3 / hour**; username and email checks **20 / minute**. Override with `RATE_LIMIT_<ACTION>_LIMIT` and `RATE_LIMIT_<ACTION>_WINDOW_MS` (for example `RATE_LIMIT_LOGIN_LIMIT`). Outside production the floors are higher unless `RATE_LIMIT_STRICT=true`. For production traffic, edge limits (for example nginx on `POST /api/v1/users/login`) are still recommended.
+
+## Profile and paid content
+
+A customer may update username, email, password, addresses, company, settings, bio, and image. They cannot set `type`, `restrictions`, `security`, or `data.contentDependencies`.
+
+Paid-content codes in `contentDependencies` are written when an order is paid, and when a subscription is reactivated. Locked pages check that list. A missing entitlement returns a generic unauthorized or forbidden error and does not name the product codes.
 
 ## Orders and payments
 
 Guests can check out. Payment and order ownership are still scoped: a user (or `order_no_verif`) may only touch their own order, unless they are an admin.
+
+Checkout accepts addresses, language, country, delivery and payment method codes, and a customer note. Item prices, taxes, fees, and totals are calculated on the server from the catalog and shop settings. Each request keeps its own checkout draft, so concurrent orders do not share customer data.
+
+Invoice PDFs are stored under `PATH_INVOICES` (default `resources/invoices`), outside the public static folder. Download is `POST /api/v1/order/invoice/download/:userId.:invoiceId` for the logged-in owner or an admin.
 
 Payment provider webhooks (Stripe) are verified with the provider’s signature (`STRIPE_WEBHOOK_ENDPOINT_SECRET`), so random callers cannot fake payment events.
 
@@ -50,10 +87,14 @@ Payment provider webhooks (Stripe) are verified with the provider’s signature 
 
 Sensitive values — JWT signing key, cookie signing key, database, payment, and mail credentials — come from environment variables, not from code.
 
-When `NODE_ENV=production`, missing `JWT_SECRET` / `COOKIES_KEY` (and well-known placeholders such as `generate-with-openssl-rand-hex-32`) cause startup to fail. Production microservices also require `REDIS_URL` when `TRANSPORTER` is set. Prometheus metrics bind to **localhost** by default (`METRICS_HOST`).
+When `NODE_ENV=production`, missing `JWT_SECRET` / `COOKIES_KEY` (and well-known placeholders such as `generate-with-openssl-rand-hex-32`) cause startup to fail. Production microservices also require `REDIS_URL` when `TRANSPORTER` is set. Prometheus metrics bind to **localhost** by default (`METRICS_HOST`). OpenAPI UI is off in production unless `OPENAPI_ENABLED=true`.
 
 Keep credentials out of public repositories and issues.
 
 ## Design idea in one sentence
 
-StretchShop prefers **simple boundaries** (visitor / user / admin), **cookie-based login with CSRF protection**, and **defense in depth** on inputs, uploads, payments, and secrets — so a shop can stay usable for guests while still protecting accounts, orders, and admin power.
+StretchShop prefers **simple boundaries** (visitor / user / admin), **cookie-based login with an email code for admins**, and **defense in depth** on inputs, uploads, payments, and secrets — so a shop can stay usable for guests while still protecting accounts, orders, and admin power.
+
+## Independent penetration testing
+
+StretchShop underwent an independent penetration test conducted by Remediata s.r.o. between 31 August and 8 September 2026, covering version 0.7.9. Identified findings were promptly reviewed and remediated by the StretchShop development team; however, the assessment represents the security posture of the tested version at the time of testing and does not guarantee that future changes or versions will be free from vulnerabilities.

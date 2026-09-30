@@ -18,7 +18,7 @@ StretchShop restricts access at several layers: Moleculer route mapping, action 
 
 ## Per-user API path denylist
 
-Admins can assign a `restrictions` array on a user record (not editable by the user themselves — not in non-admin `SELF_ALLOWED` fields).
+`restrictions` is stored on the user document. `PUT /api/v1/user` drops the field for every caller, including admins, so a restricted administrator cannot clear their own list through the profile API. Set the array in the database (developer access). The SPA has no editor for it.
 
 ### Format
 
@@ -30,11 +30,13 @@ Each entry is a string:
 | `"/settings"` | Deny **any** method whose path includes `/settings` |
 | `"/api/v1/user/impersonate"` | Deny impersonation endpoints for that user |
 
-Rules:
+Rules (`mixins/restrictions.security.js`):
 
-- If the string contains a space, the first token is the HTTP method and the rest is the path substring.
+- If the string contains a space, the first token is the HTTP method and the rest is the path.
 - If there is no space, method is treated as `*` (any method).
-- Matching uses **substring** include on `req.parsedUrl` — denylist semantics (match → deny).
+- Method comparison is case-insensitive (`PUT /api/v1/PRODUCTS` still matches `PUT /api/v1/products`).
+- The path must match as a full path or a nested path segment, not as a raw substring (`/products` does not match `/notproducts`).
+- Denylist semantics: a match denies the request.
 
 ### Enforcement
 
@@ -80,9 +82,9 @@ The **API denylist** remains the source of truth: even if the UI were stale, mat
 
 ## Assigning restrictions
 
-1. Log in as admin.
-2. Update the target user via admin profile / `PUT /api/v1/user` with a `restrictions` array.
-3. Confirm: as that user, restricted API calls return unauthorized; matching admin nav items are hidden.
+1. Edit the user document in the database and set `restrictions` (for example `"PUT /api/v1/products"`).
+2. Confirm: as that user, restricted API calls return `RESTRICTION_VIOLATION`; matching admin nav items are hidden.
+3. Clearing the array in the database restores access. Sending `{ "restrictions": [] }` to `PUT /api/v1/user` does not.
 
 ## Related pages
 

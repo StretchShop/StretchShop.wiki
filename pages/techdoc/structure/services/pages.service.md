@@ -47,6 +47,18 @@ resources/pages/_default/
 - Linking pages to navigation (`navigation-main.json`)
 - Admin CRUD for page content
 
+## Placeholders and queries
+
+A block may include `{{{method(args)}}}`. The only method that runs is `getProductsById`. Other names are ignored, so page content cannot read application settings or secrets.
+
+List and filter queries keep an allowlist of page fields (`slug`, `categories`, `type`, `name`, …) and operators (`$in`, `$eq`, `$ne`, `$exists`). Client operators such as `$where` are dropped.
+
+Slugs and template language codes must be a single path segment. Files are read only under the pages directory.
+
+## Paid pages
+
+If a page lists required product codes, the visitor must already have those codes in `data.contentDependencies`. That list is filled from paid orders, not from a profile edit. A missing entitlement returns a generic unauthorized or forbidden error and does not include the product codes. Admins skip this check.
+
 ## Related pages
 
 - [Navigation](https://github.com/StretchShop/StretchShop/wiki/Navigation) — menu items referencing pages

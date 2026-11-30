@@ -61,7 +61,7 @@ Guest carts use their own random cart cookie. Guest **orders** use `order_no_ver
 The public API only exposes routes that are declared (`mappingPolicy: "restrict"`). Typical protections include:
 
 - **CORS** — in production, credentialed cross-origin access is allowed only with an explicit `CORS_ORIGIN` allowlist (`*` is rejected).
-- **Security headers** — `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, and a Content-Security-Policy that allows the shop plus Stripe and Google reCAPTCHA / gtag. OpenAPI UI uses a stricter nonce policy and loads only `/openapi/openapi.json`. `Cross-Origin-Embedder-Policy: require-corp` stays off unless `COEP_REQUIRE_CORP=true`, because it breaks Stripe and reCAPTCHA until every embed sends CORP.
+- **Security headers** — `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin`, and a Content-Security-Policy that allows the shop plus Stripe (including Link and 3-D Secure), Google reCAPTCHA / gtag, the Packeta pickup widget, and YouTube / Vimeo embeds. `Permissions-Policy` keeps camera and microphone off; geolocation is allowed for the shop and the Packeta widget origins so the map can center. OpenAPI UI uses a stricter nonce policy and loads only `/openapi/openapi.json`. `Cross-Origin-Embedder-Policy: require-corp` stays off unless `COEP_REQUIRE_CORP=true`, because it breaks Stripe and reCAPTCHA until every embed sends CORP.
 - **TRUST_PROXY** — off unless you set `TRUST_PROXY=true` behind a reverse proxy you control. The client address is then `X-Real-IP`, or the last `X-Forwarded-For` hop. The first forwarded hop is not used.
 - **Input checks** — registration accepts only declared fields (a client-supplied `_id` is dropped). Mongo filters are built from allowlisted fields and operators; `$where` is rejected. Page placeholders `{{{…}}}` may call only `getProductsById`. An upload with no file returns 400. File names and page slugs must be a single path segment inside the intended directory.
 - **HTML cleaning** — content that may contain markup is cleaned (DOMPurify) so scripts cannot be injected.
@@ -71,7 +71,9 @@ The public API only exposes routes that are declared (`mappingPolicy: "restrict"
 
 A customer may update username, email, password, addresses, company, settings, bio, and image. They cannot set `type`, `restrictions`, `security`, or `data.contentDependencies`.
 
-Paid-content codes in `contentDependencies` are written when an order is paid, and when a subscription is reactivated. Locked pages check that list. A missing entitlement returns a generic unauthorized or forbidden error and does not name the product codes.
+Paid-content codes in `contentDependencies` are written only after a payment is accepted — via `afterPaidUserUpdates` inside `invokeAfterPaidActions` (and when a subscription is reactivated). That users action is **`visibility: "protected"`** (service-to-service only; not exposed on the public HTTP API). The list is **merged** with existing entitlements (`users.addContentDependencies`), not replaced from the client.
+
+Locked pages check that list. A missing entitlement returns a generic **unauthorized** (401, no signed-in user / empty list) or **forbidden** (403, signed-in but codes do not match) error and **does not name the product codes**. Admins skip the check. Project-specific post-pay logic belongs in overridable `afterPaidActions` — see [After paid actions](https://github.com/StretchShop/StretchShop/wiki/After-paid-actions). That hook does not bypass the gates below; it runs only after them.
 
 ## Orders and payments
 
@@ -79,9 +81,11 @@ Guests can check out. Payment and order ownership are still scoped: a user (or `
 
 Checkout accepts addresses, language, country, delivery and payment method codes, and a customer note. Item prices, taxes, fees, and totals are calculated on the server from the catalog and shop settings. Each request keeps its own checkout draft, so concurrent orders do not share customer data.
 
-Invoice PDFs are stored under `PATH_INVOICES` (default `resources/invoices`), outside the public static folder. Download is `POST /api/v1/order/invoice/download/:userId.:invoiceId` for the logged-in owner or an admin.
+Invoice PDFs and the e-invoice XML beside them are stored under `PATH_INVOICES` (default `resources/invoices`), outside the public static folder. Download is `POST /api/v1/order/invoice/download/:userId.:invoiceId` for the PDF and `POST /api/v1/order/invoice/download/xml/:userId.:invoiceId` for the XML, both for the logged-in owner or an admin. Shipping-label PDFs live under `PATH_LABELS` and are admin-only.
 
-Payment provider webhooks (Stripe) are verified with the provider’s signature (`STRIPE_WEBHOOK_ENDPOINT_SECRET`), so random callers cannot fake payment events.
+`PACKETA_API_PASSWORD` and e-invoice credentials (`E_INVOICE_*`) stay in the environment. `resources/settings/orders.json` is sent to the browser, so it may hold Packeta’s public `widgetApiKey` and must not hold the API password. The bank-transfer QR preview route exists only when `NODE_ENV` is `development` or `dockerdev`. The Vue SSR renderer must stay off the public vhost; `SSR_RENDER_SECRET` is a bearer token between the API and that process.
+
+Payment provider webhooks (Stripe) are verified with the provider’s signature (`STRIPE_WEBHOOK_ENDPOINT_SECRET`), so random callers cannot fake payment events. Marking an order paid from the admin UI requires an authenticated admin. `orderPaymentReceived` only marks the order paid when the charged amount matches the expected total (or the admin path already set `status: "paid"`). Only then does `invokeAfterPaidActions` run — so entitlements and custom after-pay logic are not triggered by an unverified or unauthorized caller.
 
 ## Secrets and production
 

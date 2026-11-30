@@ -52,7 +52,9 @@ Create a symlink from `./public/assets/data` to `/var/static`. Nginx serves `htt
 | Product images | `ASSETS_PATH/products/` |
 | User profile images | `ASSETS_PATH/users/` |
 | Page uploads | `ASSETS_PATH/pages/` |
-| Generated invoices | `PATH_INVOICES` (default `resources/invoices`), outside the public static tree. Download requires login: owner or admin |
+| Generated invoices | `PATH_INVOICES` (default `resources/invoices`), outside the public static tree. PDF and e-invoice XML. Download requires login: owner or admin |
+| Shipping labels | `PATH_LABELS` (default `labels/` under `PATH_RESOURCES`). Admin download only |
+| SSR HTML cache | `SSR_CACHE_DIR` (default `.ssr-cache`). Gitignored. Not a public asset |
 
 ## Docker volumes
 
@@ -60,7 +62,10 @@ Docker compose files mount a host directory for persistent assets:
 
 ```
 /var/www/html/stretchshop/static:/app/public/assets/data
+/var/www/html/stretchshop/resources/invoices:/app/resources/invoices
 ```
+
+`PATH_INVOICES` is `/app/resources/invoices` in the compose env files. Monolith and mixed mount the host directory `/var/www/html/stretchshop/resources/invoices` on the API and on the container that writes invoices, so they share files. Micro mounts that host directory on `api` and `users`, and a separate named volume `invoices` on the `orders` service. Invoice write, email, and download run in `orders`, so the file is on that volume, not on the API host path. Mount the same host directory on `orders` when you want the PDFs on the host.
 
 ## Related pages
 

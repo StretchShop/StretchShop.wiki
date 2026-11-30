@@ -31,7 +31,7 @@ flowchart TB
 
 | Layer | Component | Role |
 |--------|-----------|------|
-| Client | Browser / SPA | Compiled frontend from `public/app/`, HTML5 history fallback |
+| Client | Browser / SPA | Compiled frontend from `public/app/`. Anonymous public pages can be hydrated HTML when `SSR_RENDER_URL` is set — [Server rendering](https://github.com/StretchShop/StretchShop/wiki/Server-rendering) |
 | Gateway | `api` | REST `/api/v1`, CORS, JWT + CSRF, static assets, global search, `/health` |
 | Docs | `openapi` | Swagger UI when enabled |
 | Domain | Moleculer services | Business logic (see below) |
@@ -107,13 +107,14 @@ Dashed edge: **subscriptions** and **orders** call each other during billing lif
 | [categories](https://github.com/StretchShop/StretchShop/wiki/categories.service) | `categories` | Category tree, filters, CMS links |
 | [pages](https://github.com/StretchShop/StretchShop/wiki/pages.service) | `pages` | Content pages tied to categories |
 | [cart](https://github.com/StretchShop/StretchShop/wiki/cart.service) | `cart` | Session cart, line items |
-| [orders](https://github.com/StretchShop/StretchShop/wiki/orders.service) | `orders` | Checkout, invoices, Stripe, guest JWT |
+| [orders](https://github.com/StretchShop/StretchShop/wiki/orders.service) | `orders` | Checkout, invoices, Stripe, bank transfer, Packeta, e-invoice, guest JWT |
 | [subscriptions](https://github.com/StretchShop/StretchShop/wiki/subscriptions.service) | `subscriptions` | Recurring billing lifecycle |
+| [import-export](https://github.com/StretchShop/StretchShop/wiki/import-export.service) | — | Admin catalog migration. Calls products, categories, and pages |
 | [metrics](https://github.com/StretchShop/StretchShop/wiki/metrics.service) | — | Health checks, Prometheus metrics |
 
 ## Shared mixins (`mixins/`)
 
-Mixins are composed into services — they are not separate Moleculer nodes.
+Mixins are pieces of behavior mixed into a service. They expect `this` (logger, settings, adapter) and expose methods or actions. They are not separate Moleculer nodes, and they are not runtime libraries — those live in `modules/`. Folder rules: [Code layout](https://github.com/StretchShop/StretchShop/wiki/Code-layout).
 
 | Mixin | Used by | Purpose |
 |-------|---------|---------|
@@ -143,8 +144,8 @@ Mounted at `/api/v1` by the api service (authentication enabled on that route gr
 | Health | `GET /health` → `metrics.health` |
 | Auth / users | `/users/login`, `/users/login/mfa`, `/users/login/mfa/resend`, `/user`, `/user/impersonate`, `/user/impersonate/restore` |
 | Commerce | `/cart`, `/products`, `/category`, `/order`, `/subscription` |
-| Content and admin | `/pages`, `/users`, `/user`, `/find`, `/settings`, `/coredata` |
-| Payments | `/order/payment/:supplier/:action`; Stripe raw webhook under `/apis/v1/order/payment/webhook-raw` |
+| Content and admin | `/pages`, `/users`, `/user`, `/find`, `/settings`, `/coredata`, `/import-export` |
+| Payments | `/order/payment/:supplier/:action`; Stripe raw webhook under `/apis/v1/order/payment/webhook-raw`; bank-transfer QR preview under `/dev/bank-transfer-qr` in development |
 | Docs | `/openapi/ui` (openapi service) |
 | Static | SPA fallback from `public/` via `connect-history-api-fallback` |
 
@@ -172,6 +173,7 @@ Traefik exposes port `3100` in Docker stacks. See [Scalability](https://github.c
 ## Related pages
 
 - [Structure](https://github.com/StretchShop/StretchShop/wiki/Structure) — repository layout
+- [Code layout](https://github.com/StretchShop/StretchShop/wiki/Code-layout) — `services`, `modules`, `scripts`, `mixins`
 - [Services](https://github.com/StretchShop/StretchShop/wiki/Services) — service list and conventions
 - [Order code flow](https://github.com/StretchShop/StretchShop/wiki/Order-code-flow) — checkout sequence
 - [Security](https://github.com/StretchShop/StretchShop/wiki/Security)

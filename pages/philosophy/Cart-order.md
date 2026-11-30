@@ -27,7 +27,7 @@ Fewer steps usually means more completed checkouts. StretchShop balances:
 
 The bundled UI uses **3 steps**:
 1. **User** — invoice and tax identity (name, email, addresses). Guests enter this without registering; registered users get profile defaults.
-2. **Delivery & Payment** — how goods ship and how they are paid (COD or Stripe Payment Element after the order exists).
+2. **Delivery & Payment** — how goods ship and how they are paid (cash on delivery, bank transfer, or Stripe Payment Element after the order exists). Packeta can ask for a pickup point in this step.
 3. **Summary** — the full order plus confirmation that the customer agrees to the terms.
 
 ![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/order/Order-code-flow/order-flow.png)

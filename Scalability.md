@@ -39,6 +39,8 @@ Suitable for small shops where operational simplicity matters more than horizont
 
 Each service runs in its own container: `api` (also `metrics` + `openapi`), `users`, `products`, `pages`, `categories`, `cart`, `orders`, `subscriptions`. Containers communicate over **NATS**.
 
+`import-export` is loaded automatically when the broker starts the whole `services/` directory (`npm run dev` and the monolith). The micro and mixed compose files do not list it in `SERVICES`, so those stacks do not expose `/api/v1/import-export` until you add the service (the catalog container is the natural place).
+
 Requirements for production microservices:
 
 | Component | Purpose |
@@ -59,6 +61,8 @@ A hybrid layout grouping related services:
 | `api` | api, users, metrics, openapi |
 | `products` | products, pages, categories |
 | `orders` | cart, orders, subscriptions |
+
+`import-export` is not in this list. Add it to the catalog container (`products,pages,categories`) when that stack should accept catalog migration uploads. Invoice files: monolith and mixed share one host directory; micro writes them on the `orders` named volume `invoices`, which is not the host path mounted on `api`. See [Assets](https://github.com/StretchShop/StretchShop/wiki/Assets).
 
 Useful when you want to scale the commerce stack separately from the catalog, without managing eight individual containers.
 

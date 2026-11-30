@@ -14,8 +14,16 @@
 
 ### Technical
 - [Structure](https://github.com/StretchShop/StretchShop/wiki/Structure)
+- [Code layout](https://github.com/StretchShop/StretchShop/wiki/Code-layout)
 - [Architecture](https://github.com/StretchShop/StretchShop/wiki/Architecture)
 - [Services](https://github.com/StretchShop/StretchShop/wiki/Services)
+- [Order code flow](https://github.com/StretchShop/StretchShop/wiki/Order-code-flow)
+- [After paid actions](https://github.com/StretchShop/StretchShop/wiki/After-paid-actions)
+- [Bank transfer](https://github.com/StretchShop/StretchShop/wiki/Bank-transfer)
+- [E-invoice](https://github.com/StretchShop/StretchShop/wiki/E-invoice)
+- [Packeta](https://github.com/StretchShop/StretchShop/wiki/Packeta)
+- [Import-export service](https://github.com/StretchShop/StretchShop/wiki/import-export.service)
+- [Server rendering](https://github.com/StretchShop/StretchShop/wiki/Server-rendering)
 - [API](https://github.com/StretchShop/StretchShop/wiki/API)
 - [OpenAPI service](https://github.com/StretchShop/StretchShop/wiki/openapi.service)
 - [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation)
@@ -23,6 +31,7 @@
 - [Scalability](https://github.com/StretchShop/StretchShop/wiki/Scalability)
 - [Assets](https://github.com/StretchShop/StretchShop/wiki/Assets)
 - [Frontend](https://github.com/StretchShop/StretchShop/wiki/Frontend)
+- [Products slider](https://github.com/StretchShop/StretchShop/wiki/Products-slider)
 - [Features](https://github.com/StretchShop/StretchShop/wiki/Features)
 - [Security](https://github.com/StretchShop/StretchShop/wiki/Security)
 

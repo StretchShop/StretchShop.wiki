@@ -12,11 +12,11 @@ Prerequisites: **Node.js 22.23+**, MongoDB reachable at `MONGO_URI` (CI uses `mo
 
 ```bash
 npm ci --ignore-scripts   # skip demo postinstall (same as CI)
-npm run lint              # ESLint on services/
+npm run lint              # ESLint on services/ and modules/
 npm test                  # Jest with coverage
 ```
 
-`npm test` is `jest --coverage`. Coverage is collected from `services/**/*.js` and `mixins/**/*.js`. The run **fails** if global **statements** or **lines** are under **60%** (`jest.config.js`).
+`npm test` is `jest --coverage`. Coverage is collected from `services/**/*.js`, `mixins/**/*.js`, and `modules/**/*.js`. The run **fails** if global **statements** or **lines** are under **60%** (`jest.config.js`).
 
 `test/setup/jest.setup.js` sets `NODE_ENV=test` and dummy `JWT_SECRET`, `COOKIES_KEY`, and Stripe keys when they are missing.
 

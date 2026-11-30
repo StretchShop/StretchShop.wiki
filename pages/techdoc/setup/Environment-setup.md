@@ -124,6 +124,43 @@ SENDING_ORDER_LOGIN=yourOrdersUser
 SENDING_ORDER_PWD=yourPASS4ordersUSER
 ```
 
+## E-invoice
+
+Structured EN 16931 / Peppol BIS Billing 3.0 XML is written next to the PDF invoice. It is submitted only when `E_INVOICE_URL` is set. The shop does not speak Peppol AS4 — point the URL at a certified access point. See [E-invoice](https://github.com/StretchShop/StretchShop/wiki/E-invoice).
+
+```
+# E_INVOICE_FORMAT=en16931-peppolBisBilling30
+# E_INVOICE_URL=https://api.example-access-point.eu/invoices
+# E_INVOICE_METHOD=POST
+# Auth, first match wins: OAuth2 client credentials, bearer, API key, HTTP Basic.
+# mTLS is applied as well when both cert and key are set.
+# E_INVOICE_OAUTH_TOKEN_URL=https://auth.example-access-point.eu/oauth/token
+# E_INVOICE_CLIENT_ID=
+# E_INVOICE_CLIENT_SECRET=
+# E_INVOICE_OAUTH_SCOPE=
+# E_INVOICE_OAUTH_CLIENT_AUTH=body
+# E_INVOICE_TOKEN=
+# E_INVOICE_API_KEY=
+# E_INVOICE_API_KEY_HEADER=X-API-Key
+# E_INVOICE_USER=
+# E_INVOICE_PASSWORD=
+# E_INVOICE_CLIENT_CERT=./certs/ap.crt
+# E_INVOICE_CLIENT_KEY=./certs/ap.key
+# E_INVOICE_CLIENT_KEY_PASSPHRASE=
+# E_INVOICE_CLIENT_CA=
+```
+
+## Packeta
+
+`PACKETA_API_PASSWORD` is the secret API password for `createPacket`, the label PDF, and tracking. Do not put it in `resources/settings/orders.json` — that file is sent to the browser. The public widget key belongs on the delivery method as `data.widgetApiKey`. See [Packeta](https://github.com/StretchShop/StretchShop/wiki/Packeta).
+
+```
+# PACKETA_API_PASSWORD=yourPacketaApiPassword
+# Sender name. If unset, the packeta method's data.eshop in orders.json is used.
+# PACKETA_ESHOP=my-eshop.com
+# PATH_LABELS=./data/labels
+```
+
 ## Stripe payments
 
 ```
@@ -158,6 +195,20 @@ GOOGLE_TAG=G-YOURgoogleTAGid
 | `OPENAPI_ENABLED` | `true` / `false` override. If unset: on in `development`, `dockerdev`, `test`, or when `SITE_URL` contains `demo.stretchshop.app` |
 | `METRICS_ENABLED` | `true` force on, `false` force off. Default: on in production, off in local/test |
 | `METRICS_HOST` | Prometheus bind address (default `127.0.0.1` — scrape locally or via sidecar, not the public interface) |
+
+## Server rendering
+
+Anonymous public pages can be served as hydrated HTML when `SSR_RENDER_URL` points at the Vue renderer. Leave it unset to keep the client shell. See [Server rendering](https://github.com/StretchShop/StretchShop/wiki/Server-rendering).
+
+```
+# SSR_RENDER_URL=http://127.0.0.1:3900/render
+# SSR_RENDER_SECRET=
+# SSR_RENDER_TIMEOUT_MS=15000
+# SSR_CACHE_DIR=
+# SSR_CACHE_TTL_MS=3600000
+```
+
+The renderer process (not this API) needs `SSR_API_ORIGIN` (default `http://127.0.0.1:3000`) and the same `SSR_RENDER_SECRET`. Do not publish the renderer on the shop vhost.
 
 Live docs: `GET /openapi/ui` and `GET /openapi/openapi.json` when enabled. In Docker micro/mixed, the API container `SERVICES` list must include `openapi`. See [openapi.service](https://github.com/StretchShop/StretchShop/wiki/openapi.service) and [docs/openapi](https://github.com/StretchShop/StretchShop/blob/master/docs/openapi/README.md).
 

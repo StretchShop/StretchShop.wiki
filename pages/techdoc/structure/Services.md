@@ -3,7 +3,7 @@
 
 # Services
 
-Services are the main blocks when it comes to business logic.
+Services are the main blocks when it comes to business logic. The `services/` folder holds only these broker services. A runtime library a service calls belongs in `modules/`, not here. See [Code layout](https://github.com/StretchShop/StretchShop/wiki/Code-layout).
 
 See **[Architecture](https://github.com/StretchShop/StretchShop/wiki/Architecture)** for diagrams of request flow, inter-service calls, mixins, and deployment modes.
 
@@ -32,7 +32,7 @@ services/<name>/
 
 Services following this pattern: **orders**, **cart**, **products**, **categories**, **pages**, **users**, **subscriptions**, **api**.
 
-Simpler services like **metrics** and **openapi** remain a small folder or a single file.
+**import-export** is a single service file plus `modules/import-export`. It has no collection. **metrics** and **openapi** remain a small folder or a single file.
 
 ## List of services
 
@@ -43,7 +43,8 @@ StretchShop consists of these services (in alphabetical order):
 - [Categories](https://github.com/StretchShop/StretchShop/wiki/categories.service) — grouping products and pages.
 - [Metrics](https://github.com/StretchShop/StretchShop/wiki/metrics.service) — health checks and Prometheus metrics.
 - [OpenAPI](https://github.com/StretchShop/StretchShop/wiki/openapi.service) — Swagger UI and OpenAPI JSON (`/openapi/ui`).
-- [Orders](https://github.com/StretchShop/StretchShop/wiki/orders.service) — checkout, invoices, Stripe, guest JWT.
+- [Import-export](https://github.com/StretchShop/StretchShop/wiki/import-export.service) — admin catalog migration (StretchShop JSON, Shoptet, WooCommerce).
+- [Orders](https://github.com/StretchShop/StretchShop/wiki/orders.service) — checkout, invoices, Stripe, bank transfer, Packeta, e-invoice, guest JWT.
 - [Pages](https://github.com/StretchShop/StretchShop/wiki/pages.service) — CMS pages.
 - [Products](https://github.com/StretchShop/StretchShop/wiki/products.service) — catalog items that can be added to the cart.
 - [Subscriptions](https://github.com/StretchShop/StretchShop/wiki/subscriptions.service) — recurring billing.

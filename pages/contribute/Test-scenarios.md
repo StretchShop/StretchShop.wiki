@@ -48,11 +48,12 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 
 1. Open cart and complete checkout steps: **Your Address** → **Delivery & Payment** → **Summary**
 2. On Your Address, try to continue with missing or invalid data (e.g. missing email, password not repeated correctly)
-3. Choose a delivery method and a payment method (COD or Stripe)
+3. Choose a delivery method and a payment method (COD, bank transfer, or Stripe). Packeta asks for a pickup point when that method is selected
 4. **COD path:** finish the order without Stripe; confirm order confirmation email
-5. **Stripe path:** finish the order, land on **order detail**, and complete payment with the embedded Stripe Payment Element (not a redirect to Stripe Checkout)
-6. Check email for user account activation and order confirmation
-7. Activate the account, log in, then open the order list and order detail (order list requires authentication)
+5. **Bank transfer path:** finish the order and confirm the order detail shows the account and a payment QR (PAY by square on SK/CZ shops, EPC otherwise). The invoice PDF includes the same QR after it is generated
+6. **Stripe path:** finish the order, land on **order detail**, and complete payment with the embedded Stripe Payment Element (not a redirect to Stripe Checkout)
+7. Check email for user account activation and order confirmation
+8. Activate the account, log in, then open the order list and order detail (order list requires authentication)
 
 ## User role
 
@@ -94,9 +95,10 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 
 1. Add a normal product to cart, complete Delivery & Payment + Summary
 2. **COD:** finish without Stripe and confirm order in order list/detail
-3. **Stripe:** finish order, pay on order detail with the Stripe Payment Element, confirm paid status
-4. Add a **subscription** product to cart, complete checkout, pay on order detail if required
-5. Confirm the subscription appears under **Subscriptions** (list and detail)
+3. **Bank transfer:** finish the order and confirm the QR and bank account on the order detail
+4. **Stripe:** finish order, pay on order detail with the Stripe Payment Element, confirm paid status
+5. Add a **subscription** product to cart, complete checkout, pay on order detail if required
+6. Confirm the subscription appears under **Subscriptions** (list and detail)
 
 ### 10. See list of orders and subscriptions
 
@@ -160,6 +162,7 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 
 1. As admin, change the order status to **Shipped**
 2. Confirm the order status is updated
+3. For a Packeta order, confirm a tracking id is stored and the shipping-label PDF can be downloaded. Courier and personal pickup only change the status
 
 ### 17. Change subscription status
 

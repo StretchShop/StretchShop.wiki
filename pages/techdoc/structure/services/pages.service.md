@@ -29,6 +29,12 @@ services/pages/
 | `categories` | Parent category slug paths |
 | `type` / `subtype` | Page type classification |
 
+## Templates
+
+`getTemplateVars` picks the HTML file. The slug is one path segment, or `name---group` when the page lives outside `_default` (the group becomes the folder under `resources/pages/`). The homepage slug always uses the `homepage` subtype.
+
+The subtype is the template directory name inside that group. Subtype `slug` looks in `resources/pages/_slugs/{slug}` first. A missing file falls back to `default` in the same group. Language files are `{name}-{lang}.html`. Slugs, groups, subtypes, and language codes must be a single path segment.
+
 ## Default content
 
 Starter pages live in `resources/pages/_default/` with language-specific HTML files:
@@ -51,6 +57,8 @@ resources/pages/_default/
 
 A block may include `{{{method(args)}}}`. The only method that runs is `getProductsById`. Other names are ignored, so page content cannot read application settings or secrets.
 
+`getProductsById` accepts semicolon-separated order codes and keyword tokens (`latest-N`, `bestsellers-N`, `{tag}-N`). Multiple placeholders per page are supported; results land in `data.functions[]`. Full authoring and token reference: [Products slider](https://github.com/StretchShop/StretchShop/wiki/Products-slider).
+
 List and filter queries keep an allowlist of page fields (`slug`, `categories`, `type`, `name`, …) and operators (`$in`, `$eq`, `$ne`, `$exists`). Client operators such as `$where` are dropped.
 
 Slugs and template language codes must be a single path segment. Files are read only under the pages directory.
@@ -61,5 +69,6 @@ If a page lists required product codes, the visitor must already have those code
 
 ## Related pages
 
+- [Products slider](https://github.com/StretchShop/StretchShop/wiki/Products-slider) — Editor.js block, tokens, tags, bestsellers
 - [Navigation](https://github.com/StretchShop/StretchShop/wiki/Navigation) — menu items referencing pages
 - [Internationalization](https://github.com/StretchShop/StretchShop/wiki/Internationalization) — multilingual page templates

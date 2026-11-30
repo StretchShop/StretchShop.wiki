@@ -49,7 +49,7 @@ After adding the product to the cart:
 
 ### Flow map #2 - subscription was paid
 
-StretchShop has defined web hook url in its API, that listens to messages from payment provider. After message was received and verified, it starts the process of updating related subscription and order.
+StretchShop has defined web hook url in its API, that listens to messages from payment provider. After message was received and verified, it starts the process of updating related subscription and order. When the related order is fully paid (`priceTotalToPay <= 0`), the orders service runs **`invokeAfterPaidActions`** (built-in content dependencies, then overridable `afterPaidActions` with `action: "subscription"`). See [After paid actions](https://github.com/StretchShop/StretchShop/wiki/After-paid-actions).
 
 ![](https://raw.githubusercontent.com/wiki/StretchShop/StretchShop/images/techdoc/structure/services/subscription-flow-paid.png)
 

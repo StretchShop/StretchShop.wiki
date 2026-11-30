@@ -11,8 +11,11 @@ Gateway service for all external HTTP traffic. Routes requests to domain service
 ```
 services/api/
 ├── api.service.js
+├── ssr-html.js               # cache, renderer, or client shell
+├── ssr-cache.js
+├── ssr-paths.js              # public paths and login cookies
 └── methods/
-    ├── core.methods.js       # authenticate, cookies, Set-Cookie merge
+    ├── core.methods.js       # authenticate, cookies, uploads, SSR cache wipe
     ├── helpers.methods.js
     └── settings.methods.js
 ```
@@ -41,7 +44,8 @@ API route groups use `mappingPolicy: "restrict"` — only explicitly aliased pat
 | `POST /api/v1/user/impersonate/restore` | `users.restoreAdmin` | Restore admin session |
 | `/apis/v1/order/payment/webhook-raw` | Stripe webhook | Raw body parser; note `apis` not `api` |
 | `/openapi/*` | [openapi.service](https://github.com/StretchShop/StretchShop/wiki/openapi.service) | When that service is loaded and enabled |
-| `/*` (fallback) | SPA static files | `connect-history-api-fallback` for Vue router |
+| `/*` (fallback) | SPA static files | History fallback, then `serveStorefrontHtml` when SSR is on. See [Server rendering](https://github.com/StretchShop/StretchShop/wiki/Server-rendering) |
+| `POST /api/v1/import-export/import` | `processImportExportUpload` | Admin multipart catalog import |
 
 ## Authentication pipeline
 
@@ -65,9 +69,13 @@ JWT-based authentication with HTTPS and signed cookies (`COOKIES_KEY`). Applies 
 
 Global file upload handler. Saves files to the assets directory organized by service and entity type. Valid user types for uploads typically include `user`, `author`, and `admin`. A request with no file returns 400 and does not stop the process. Upload names are limited to a safe basename and an allowlisted extension. Page attachment paths cannot leave the attachments directory.
 
+### processImportExportUpload
+
+Admin-only multipart handler for catalog import. Accepts XML, CSV, JSON, and ZIP up to 50 MB and calls `import-export.import`. See [import-export.service](https://github.com/StretchShop/StretchShop/wiki/import-export.service).
+
 ### afterCallAction
 
-Post-processing hook called after an action completes. Can be used for server-side rendering of static frontend entries.
+Post-processing hook called after a mapped route. Page, product, and category saves set `{ type: "render" }`, and the hook deletes the SSR cache directory.
 
 ## Related pages
 

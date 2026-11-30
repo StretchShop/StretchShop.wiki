@@ -17,6 +17,8 @@ public/
 
 The browser loads hashed JS and CSS from `/app/`. Vue Router handles client-side navigation; the API gateway serves `index.html` as fallback for all non-API routes.
 
+When `SSR_RENDER_URL` is set, anonymous public pages (home, category, product, CMS page) are served as HTML the app hydrates. Cart, account, checkout, search, editors, and any request that already has a `token` or `admin_token` cookie stay client-rendered. See [Server rendering](https://github.com/StretchShop/StretchShop/wiki/Server-rendering). The renderer itself lives in the frontend repo (`npm run ssr`) and must not be published on the shop vhost.
+
 ## Frontend source repository
 
 UI source code lives in a separate **private** repository: [stretchshop-front-vue](https://github.com/StretchShop/stretchshop-front-vue). Buy access at [https://stretchshop.app/en/products](https://stretchshop.app/en/products). The `project_dictionary.json` file references source paths in that repo and maps translatable phrases to sk/en/de/es translations.
@@ -76,9 +78,19 @@ Nav items can use `v-restricted-check` to hide links when the user’s `restrict
 
 Details: [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation).
 
+## Checkout widgets
+
+The order detail page mounts the Stripe Payment Element for `online_stripe`. Bank transfer shows the account and the payment QR (`PaymentBankTransfer`). Packeta checkout opens the Packeta widget when the delivery method sets `destinationSelectionPlugin`. The API’s Content-Security-Policy allows those frames.
+
+## CMS Products slider
+
+Page editors can insert an Editor.js **Products slider** block that stores `{{{getProductsById(...)}}}` and renders product carousels on the storefront (including homepage). See [Products slider](https://github.com/StretchShop/StretchShop/wiki/Products-slider).
+
 ## Related pages
 
 - [Structure](https://github.com/StretchShop/StretchShop/wiki/Structure) — `public/app/` in repository layout
+- [Server rendering](https://github.com/StretchShop/StretchShop/wiki/Server-rendering) — cached HTML for anonymous public pages
+- [Products slider](https://github.com/StretchShop/StretchShop/wiki/Products-slider) — Editor.js page carousels
 - [Internationalization](https://github.com/StretchShop/StretchShop/wiki/Internationalization) — frontend translation workflow
 - [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/Admin-impersonation)
 - [Route restrictions](https://github.com/StretchShop/StretchShop/wiki/Route-restrictions)

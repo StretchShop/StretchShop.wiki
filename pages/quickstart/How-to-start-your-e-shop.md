@@ -51,7 +51,7 @@ Most of the setup is done using JSON objects and their properties - means you sh
 To customize your shop, you need to change:
 - environment variables:
     - open `./.env` file.
-    - change your environment variables - required are those related to MongoDB, reCAPTCHA, Google Analytics, and Stripe. For more details visit [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup).
+    - change your environment variables - required are those related to MongoDB, reCAPTCHA, Google Analytics, and Stripe. Bank transfer also needs the company bank account in business settings. Packeta, e-invoice submission, and server rendering stay off until you set their variables. For more details visit [Environment setup](https://github.com/StretchShop/StretchShop/wiki/Environment-setup).
 - business settings:
     - open `./resources/settings/business.json` file.
     - change `company` and `taxData` according to your company's.

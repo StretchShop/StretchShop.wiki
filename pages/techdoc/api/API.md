@@ -55,6 +55,13 @@ Per-user path denylists run after JWT resolve: [Route restrictions](https://gith
 | `GET /api/v1/coredata` | Languages, currencies, navigation, translations for the SPA |
 | `POST /api/v1/order/progress` | Checkout step. Client sends addresses and method codes; prices and totals are calculated on the server |
 | `POST /api/v1/order/invoice/download/:userId.:invoiceId` | Invoice PDF for the logged-in owner or an admin. Files are not under the public static URL |
+| `POST /api/v1/order/invoice/download/xml/:userId.:invoiceId` | E-invoice XML stored beside that PDF. Same owner-or-admin rule |
+| `POST /api/v1/order/invoice/expeded/:orderId` | Admin. Marks the order expeded. Packeta creates the packet and stores the label |
+| `POST /api/v1/order/delivery/label/:orderId` | Admin. Shipping-label PDF |
+| `GET /api/v1/dev/bank-transfer-qr/:orderId` | SVG preview. `development` and `dockerdev` only; 404 otherwise. No login, does not save the QR |
+| `GET /api/v1/import-export/providers` | Admin. StretchShop, Shoptet, and WooCommerce providers |
+| `POST /api/v1/import-export/export` | Admin. JSON body `{ provider, entities }`, file returned as base64 |
+| `POST /api/v1/import-export/import` | Admin multipart upload (`provider`, `entities`, `file`) |
 
 ## CORS
 
@@ -65,4 +72,6 @@ Credentialed CORS is enabled in `development` / `dockerdev` (default origin `htt
 - [api.service](https://github.com/StretchShop/StretchShop/wiki/api.service) — gateway, cookies, authentication pipeline
 - [openapi.service](https://github.com/StretchShop/StretchShop/wiki/openapi.service) — generated docs
 - [Architecture](https://github.com/StretchShop/StretchShop/wiki/Architecture) — request flow
+- [Bank transfer](https://github.com/StretchShop/StretchShop/wiki/Bank-transfer), [E-invoice](https://github.com/StretchShop/StretchShop/wiki/E-invoice), [Packeta](https://github.com/StretchShop/StretchShop/wiki/Packeta)
+- [import-export.service](https://github.com/StretchShop/StretchShop/wiki/import-export.service)
 - [Security](https://github.com/StretchShop/StretchShop/wiki/Security)

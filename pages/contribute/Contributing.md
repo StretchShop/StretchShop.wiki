@@ -44,7 +44,7 @@ Details: [Automated testing](https://github.com/StretchShop/StretchShop/wiki/Aut
 
 1. Discuss larger work in [issues](https://github.com/StretchShop/StretchShop/issues) first when you can.
 2. Keep the diff focused. Match existing ESLint style (tabs, double quotes, semicolons).
-3. Add or extend `test/unit/` specs when you change `services/` or `mixins/`.
+3. Add or extend `test/unit/` specs when you change `services/`, `mixins/`, or `modules/`. Where each folder is for: [Code layout](https://github.com/StretchShop/StretchShop/wiki/Code-layout).
 4. Do not include secrets, customer data, or exploit write-ups.
 
 License of contributions is GPL-3.0.

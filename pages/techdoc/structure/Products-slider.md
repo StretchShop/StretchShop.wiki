@@ -24,6 +24,8 @@ The block saves HTML of the form:
 
 You can add **several** Products slider blocks on the same page. Each becomes its own placeholder and its own carousel on the public page.
 
+A slider block counts as page content. Saving a page whose editor is otherwise empty stores `null` for that language.
+
 Product and category editors do not register this tool.
 
 ## Tokens

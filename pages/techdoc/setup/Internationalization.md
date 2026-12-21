@@ -68,7 +68,7 @@ homepage/homepage-de.html
 homepage/homepage-es.html
 ```
 
-Admin-created pages can store WYSIWYG blocks per language via the pages service.
+Admin-created pages can store WYSIWYG blocks per language via the pages service. A language with no editor content is stored as `null`; page detail then leaves that language’s WYSIWYG slot empty.
 
 ## Frontend translations
 

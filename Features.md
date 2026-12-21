@@ -36,7 +36,7 @@
 
 ## Pages and content
 
-- CMS pages with WYSIWYG blocks, including an Editor.js products slider
+- CMS pages with WYSIWYG blocks, including an Editor.js products slider; empty editor content is stored as `null`
 - Page subtype selects the HTML template (`slug` uses `_slugs`); a missing file falls back to `default`
 - Multilingual page content
 - Navigation configuration (main menu and footer)

@@ -148,7 +148,8 @@ Screenshots below were taken from a local frontend at `http://localhost:8080` an
 
 1. Create new page
 2. Edit page (name, descriptions, image, parents, WYSIWYG)
-3. Delete page
+3. Save a page with empty WYSIWYG and confirm the public page has no blank paragraph
+4. Delete page
 
 ### 15. Create and edit product
 

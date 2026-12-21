@@ -25,7 +25,7 @@ services/pages/
 |-------|-------------|
 | `slug` | URL identifier (e.g. `info`, `homepage`) |
 | `name` | Multilingual page title |
-| `data.blocks` | WYSIWYG content blocks |
+| `data.blocks` | WYSIWYG HTML per language; `null` means that language has no editor content |
 | `categories` | Parent category slug paths |
 | `type` / `subtype` | Page type classification |
 
@@ -52,6 +52,14 @@ resources/pages/_default/
 - Multilingual content management
 - Linking pages to navigation (`navigation-main.json`)
 - Admin CRUD for page content
+
+## WYSIWYG content
+
+Page templates include `<!-- {{editor_WYSIWYG}} //-->`. Detail rendering replaces that comment with `data.blocks[0][lang]` wrapped in `<div data-editable data-name="content">…</div>` when the language value is present. A `null` or empty value leaves the slot empty, so a homepage can keep only its template HTML.
+
+The admin Editor.js UI may still show an empty paragraph while editing. Saving that empty state stores `null`.
+
+Content path: Vue Editor.js save → `data.blocks[0][lang]` → template slot `<!-- {{editor_WYSIWYG}} //-->` → shop `page.body`. Homepage slug `homepage` still shows template HTML when that language value is `null`.
 
 ## Placeholders and queries
 

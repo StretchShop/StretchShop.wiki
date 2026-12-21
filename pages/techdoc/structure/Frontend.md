@@ -82,6 +82,10 @@ Details: [Admin impersonation](https://github.com/StretchShop/StretchShop/wiki/A
 
 The order detail page mounts the Stripe Payment Element for `online_stripe`. Bank transfer shows the account and the payment QR (`PaymentBankTransfer`). Packeta checkout opens the Packeta widget when the delivery method sets `destinationSelectionPlugin`. The API’s Content-Security-Policy allows those frames.
 
+## CMS Editor.js
+
+Admins edit page, product, and category long content with Editor.js. Empty editor output (blank paragraphs, `&nbsp;`, whitespace-only HTML) is saved as `null`. Page detail then leaves the template WYSIWYG slot empty.
+
 ## CMS Products slider
 
 Page editors can insert an Editor.js **Products slider** block that stores `{{{getProductsById(...)}}}` and renders product carousels on the storefront (including homepage). See [Products slider](https://github.com/StretchShop/StretchShop/wiki/Products-slider).
